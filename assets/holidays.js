@@ -1,6 +1,6 @@
 /* Праздничные темы. Тема выбирается по дате на устройстве посетителя.
    Посмотреть любую: ?holiday=halloween (список id ниже).
-   Новый праздник = новый объект в THEMES + цвета html[data-holiday="id"] в site.css. */
+   Новый праздник = новый объект в THEMES + цвет --season для html[data-holiday="id"] в site.css. */
 (() => {
   // ---------- даты ----------
   const DAY = 864e5;
@@ -74,7 +74,7 @@
 
   // ---------- темы: первая подходящая по дате выигрывает ----------
   const THEMES = [
-    { id: 'newyear', name: 'New Year', on: () => between(1201, 114), art: 'tree', fall: 'snow', garland: true, hat: true, text: newYearText, clicks: ['Lights: on.', 'Ho ho ho. git push --force is on the naughty list.', 'The present is a semicolon. You are welcome;'] },
+    { id: 'newyear', name: 'New Year', on: () => between(1201, 114), art: 'tree', fall: 'snow', hat: true, text: newYearText, clicks: ['Lights: on.', 'Ho ho ho. git push --force is on the naughty list.', 'The present is a semicolon. You are welcome;'] },
     { id: 'valentine', name: "Valentine's Day", on: () => between(210, 215), art: 'balloons', fall: 'hearts', text: () => "Happy Valentine's Day", clicks: ['You and clean code: a perfect match.', 'Love is: no merge conflicts.'] },
     { id: 'womensday', name: "Women's Day", on: () => between(306, 309), art: 'tulips', fall: 'petals', text: () => "Happy International Women's Day", clicks: ['Fresh tulips, zero dependencies.'] },
     { id: 'aprilfools', name: "April Fools' Day", on: () => between(401, 401), art: 'duck', fall: 'ducks', text: () => 'Do not click the duck', prank: true, clicks: ['I asked you not to.', 'The duck approves this refactoring.', 'Quack.'] },
@@ -94,7 +94,7 @@
   // ---------- частицы ----------
   const COLORS = {
     snow: ['#ffffff', '#dcefff'], hearts: ['#ff5c7f', '#ffb3c4', '#ff8fab'], petals: ['#ffc4d6', '#ff9dbb', '#fff0f5'],
-    leaves: ['#e8872e', '#d8452f', '#f2b84b'], bats: ['#0b0610', '#2a1638'], bits: ['#3ddc84'], fireflies: ['#ffe27a'], ducks: ['#ffd23f']
+    leaves: ['#e8872e', '#d8452f', '#f2b84b'], bats: ['#4a4a50', '#36363c'], bits: ['#3ddc84'], fireflies: ['#ffe27a'], ducks: ['#ffd23f']
   };
   const DRAW = {
     snow(c, p) { c.beginPath(); c.arc(0, 0, p.r * .32, 0, 7); c.fill(); },
@@ -113,14 +113,13 @@
     const ctx = canvas.getContext('2d');
     let W, H, list = [], sparks = [], raf = 0, last = 0;
     const make = top => ({
-      x: rnd(0, W), y: top ? -20 : rnd(0, H), r: rnd(4, 11), t: rnd(0, 6), s: rnd(.4, 1.2), a: rnd(.45, .95), rot: rnd(0, 6),
+      x: rnd(0, W), y: top ? -20 : rnd(0, H), r: rnd(3, 7), t: rnd(0, 6), s: rnd(.4, 1.2), a: rnd(.25, .7), rot: rnd(0, 6),
       bit: Math.random() < .5 ? '0' : '1', c: COLORS[theme.fall][Math.floor(Math.random() * COLORS[theme.fall].length)]
     });
     function size() {
       const d = Math.min(devicePixelRatio || 1, 1.5);
       W = innerWidth; H = innerHeight; canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-      const dense = theme.fall === 'snow' ? 11 : 32;
-      const n = Math.min(theme.fall === 'snow' ? 130 : 45, Math.round(W / dense));
+            const n = theme.fall === 'snow' ? Math.min(55, Math.round(W / 24)) : Math.min(16, Math.round(W / 60));
       while (list.length < n) list.push(make(false));
       list.length = n;
     }
@@ -134,7 +133,7 @@
       const up = theme.fall === 'fireflies' || theme.fall === 'hearts';
       list.forEach((p, i) => {
         p.t += dt; p.rot += dt * p.s * .8;
-        p.y += (up ? -1 : 1) * dt * p.s * (theme.fall === 'fireflies' ? 8 : theme.fall === 'bats' ? 14 : 48);
+        p.y += (up ? -1 : 1) * dt * p.s * (theme.fall === 'fireflies' ? 6 : theme.fall === 'bats' ? 10 : 30);
         p.x += Math.sin(p.t * .8) * dt * 18 + (theme.fall === 'bats' ? dt * 50 * p.s : 0);
         if (p.y > H + 24 || p.y < -30 || p.x > W + 30) { list[i] = p = make(true); if (up) p.y = H + 20; if (theme.fall === 'bats') { p.x = -20; p.y = rnd(0, H * .8); } }
         paint(p, p.a);
@@ -149,7 +148,7 @@
     return {
       start() { if (!raf) raf = requestAnimationFrame(frame); },
       stop() { cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, W, H); },
-      burst(x, y) { if (raf) for (let i = 0; i < 36; i++) sparks.push(Object.assign(make(false), { x, y, vx: rnd(-260, 260), vy: rnd(-460, -120), life: rnd(1, 1.9) })); }
+      burst(x, y) { if (raf) for (let i = 0; i < 14; i++) sparks.push(Object.assign(make(false), { x, y, vx: rnd(-260, 260), vy: rnd(-460, -120), life: rnd(1, 1.9) })); }
     };
   }
 
@@ -163,12 +162,6 @@
     document.body.prepend(canvas);
     const fx = particles(canvas);
 
-    if (theme.garland) {
-      const g = document.createElement('div');
-      g.className = 'garland'; g.setAttribute('aria-hidden', 'true');
-      g.innerHTML = Array.from({ length: 24 }, (_, i) => `<i class="b${i % 4}"></i>`).join('');
-      document.querySelector('.top').append(g);
-    }
     if (theme.hat) document.querySelector('.logo').insertAdjacentHTML('beforeend',
       '<svg class="hat" viewBox="0 0 60 44" aria-hidden="true"><path d="M8 34C12 12 28 2 42 6c8 2 12 8 12 16-6-4-10-4-12-2 4 4 6 8 6 14z" fill="#e5484d"/><path d="M30 34c6-10 8-20 6-28 12-1 18 6 18 16-6-4-10-4-12-2 4 4 6 8 6 14z" fill="#bd2f38"/><rect x="3" y="30" width="48" height="11" rx="5.5" fill="#fff"/><circle cx="54" cy="24" r="6" fill="#fff"/></svg>');
 
