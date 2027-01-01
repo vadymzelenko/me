@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Chess Open — free chess opening trainer | Vadym Zelenko</title>
+  <meta name="description" content="Chess Open: a free chess opening trainer for Android and the web. Courses with explanations, spaced repetition, a coach that plays the game out with you and Stockfish analysis on the device." />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Chess Open — free chess opening trainer" />
+  <meta property="og:description" content="Opening courses, FSRS spaced repetition, a Stockfish coach and game analysis — on Android and in the browser." />
+  <meta property="og:image" content="img/chess-open/analysis.webp" />
+  <meta property="og:site_name" content="Vadym Zelenko Portfolio" />
+  <link rel="icon" href="img/favicon.ico" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-sans/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-mono/style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Geist', 'sans-serif'], mono: ['Geist Mono', 'monospace'] },
+          colors: { neutral: { 400: '#888888', 500: '#666666', 800: '#222222', 900: '#111111', 950: '#050505' } }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #050505; }
+    ::-webkit-scrollbar-thumb { background: #333333; border-radius: 10px; }
+
+    .noise-bg {
+      position: fixed; inset: 0; z-index: 10; pointer-events: none; opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+    .grid-pattern {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      background-size: 50px 50px;
+      background-image:
+              linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+    }
+    /* Chessboard motif behind the hero title */
+    .board-glow {
+      position: absolute; right: -8rem; top: -6rem; width: 34rem; height: 34rem; z-index: 0; pointer-events: none;
+      background-size: 4.25rem 4.25rem;
+      background-image: conic-gradient(rgba(255,255,255,0.05) 25%, transparent 0 50%, rgba(255,255,255,0.05) 0 75%, transparent 0);
+      mask-image: radial-gradient(circle at center, black 0%, transparent 65%);
+      -webkit-mask-image: radial-gradient(circle at center, black 0%, transparent 65%);
+    }
+    .frame::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+      background: linear-gradient(to bottom right, rgba(255,255,255,0.25), rgba(255,255,255,0.03));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+    .phone { aspect-ratio: 390 / 780; }
+  </style>
+</head>
+
+<body class="bg-neutral-950 text-neutral-50 antialiased overflow-x-hidden font-sans selection:bg-white selection:text-black">
+<div class="grid-pattern"></div>
+<div class="noise-bg"></div>
+
+<header class="fixed top-0 z-40 w-full bg-neutral-950/80 backdrop-blur-xl border-b border-white/5">
+  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 md:px-12">
+    <a href="index.html" class="text-2xl font-black tracking-tighter">VZ.</a>
+    <nav class="hidden md:block">
+      <ul class="flex gap-8 text-sm font-bold text-neutral-400 uppercase tracking-widest">
+        <li><a href="index.html" class="hover:text-white transition-colors">Main</a></li>
+        <li><a href="projects.html" class="hover:text-white transition-colors">Projects</a></li>
+      </ul>
+    </nav>
+    <button id="hamburger" class="md:hidden text-sm font-bold text-neutral-400 uppercase tracking-widest focus:outline-none hover:text-white transition-colors">Menu</button>
+  </div>
+</header>
+
+<div id="mobileNav" class="fixed inset-0 z-30 bg-neutral-950 flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500">
+  <ul class="flex flex-col gap-10 text-5xl font-black text-center tracking-tight uppercase">
+    <li><a href="index.html" class="mobile-link text-neutral-400 hover:text-white">Main</a></li>
+    <li><a href="projects.html" class="mobile-link text-white">Projects</a></li>
+    <li><a href="index.html#contact" class="mobile-link text-neutral-400 hover:text-white">Contact</a></li>
+  </ul>
+</div>
+
+<main class="relative z-20 pt-36 md:pt-40 pb-32 overflow-x-clip">
+
+  <!-- Hero -->
+  <section class="relative px-6 md:px-12 mx-auto max-w-7xl mb-16 md:mb-20">
+    <div class="board-glow hidden md:block"></div>
+    <a href="projects.html" class="gsap-fade relative z-10 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-neutral-500 hover:text-white transition-colors mb-10">
+      <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+      All projects
+    </a>
+    <div class="relative z-10 flex flex-wrap gap-2 mb-8 gsap-fade">
+      <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Mobile App</span>
+      <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">PWA</span>
+      <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Open Source · GPL-3.0</span>
+    </div>
+    <h1 class="gsap-fade relative z-10 text-6xl md:text-9xl font-black tracking-tighter text-white mb-6 uppercase leading-none">Chess Open</h1>
+    <p class="gsap-fade relative z-10 text-xl md:text-2xl text-neutral-400 font-bold max-w-3xl">A free chess opening trainer for Android and the web. Learn a repertoire move by move, drill the positions you keep getting wrong, then play the game out against a Stockfish coach that grades every move.</p>
+    <div class="gsap-fade relative z-10 flex flex-wrap items-center gap-4 mt-10">
+      <a href="https://vadymzelenko.github.io/ChessOpenApp/" target="_blank" rel="noopener" class="group inline-flex items-center gap-3 bg-white text-black rounded-full px-7 py-4 text-xs font-black uppercase tracking-widest hover:bg-neutral-200 transition-colors">
+        Open the app
+        <svg class="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </a>
+      <a href="https://github.com/vadymzelenko/ChessOpenApp" target="_blank" rel="noopener" class="inline-flex items-center gap-3 rounded-full px-7 py-4 text-xs font-black uppercase tracking-widest text-neutral-300 border border-white/15 hover:border-white/40 hover:text-white transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        Source code
+      </a>
+    </div>
+  </section>
+
+  <!-- Hero screenshot -->
+  <section class="px-6 md:px-12 mx-auto max-w-7xl">
+    <figure class="gsap-card frame relative rounded-3xl bg-neutral-900/60 p-2 md:p-3 overflow-hidden">
+      <img src="img/chess-open/analysis.webp" alt="Game analysis: Stockfish evaluation, best line, move grades and per-side accuracy" class="w-full rounded-2xl" width="1600" height="1078" />
+    </figure>
+    <p class="mt-4 font-mono text-[11px] text-neutral-500 uppercase tracking-widest">Game analysis — Stockfish runs on the device, accuracy is computed with the Lichess algorithm</p>
+  </section>
+
+  <!-- Numbers -->
+  <section class="px-6 md:px-12 mx-auto max-w-7xl mt-24 md:mt-32">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-px bg-white/5 rounded-3xl overflow-hidden border border-white/5">
+      <div class="gsap-card bg-neutral-950 p-6 md:p-8"><p class="text-4xl md:text-5xl font-black tracking-tighter">3</p><p class="mt-2 text-xs font-bold text-neutral-500 uppercase tracking-widest">Opening courses</p></div>
+      <div class="gsap-card bg-neutral-950 p-6 md:p-8"><p class="text-4xl md:text-5xl font-black tracking-tighter">133</p><p class="mt-2 text-xs font-bold text-neutral-500 uppercase tracking-widest">Lines with explanations</p></div>
+      <div class="gsap-card bg-neutral-950 p-6 md:p-8"><p class="text-4xl md:text-5xl font-black tracking-tighter">16</p><p class="mt-2 text-xs font-bold text-neutral-500 uppercase tracking-widest">Endgame lessons</p></div>
+      <div class="gsap-card bg-neutral-950 p-6 md:p-8"><p class="text-4xl md:text-5xl font-black tracking-tighter">4</p><p class="mt-2 text-xs font-bold text-neutral-500 uppercase tracking-widest">Languages</p></div>
+      <div class="gsap-card col-span-2 md:col-span-1 bg-neutral-950 p-6 md:p-8"><p class="text-4xl md:text-5xl font-black tracking-tighter">343</p><p class="mt-2 text-xs font-bold text-neutral-500 uppercase tracking-widest">Unit tests</p></div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="px-6 md:px-12 mx-auto max-w-7xl mt-32 mb-10">
+    <h2 class="gsap-fade text-4xl md:text-6xl font-black tracking-tighter uppercase text-white">What it does</h2>
+    <p class="gsap-fade mt-3 text-base md:text-lg text-neutral-500 font-bold max-w-2xl">Built around one loop: understand the idea, play it from memory, repeat what went wrong, use it in a real game.</p>
+  </section>
+
+  <section class="px-6 md:px-12 mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <article class="gsap-card group relative flex flex-col bg-neutral-900/40 hover:bg-neutral-900/80 rounded-3xl p-6 md:p-8 transition-colors duration-500 overflow-hidden">
+      <div class="phone mx-auto w-full max-w-[260px] rounded-[1.75rem] overflow-hidden border border-white/10 mb-8 transform group-hover:-translate-y-1 transition-transform duration-500">
+        <img src="img/chess-open/study.webp" alt="Studying a line with an explanation of every move" loading="lazy" class="w-full h-full object-cover object-top" />
+      </div>
+      <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">01 · Study</span>
+      <h3 class="mt-3 text-2xl font-black tracking-tight uppercase text-white">Every move explained</h3>
+      <p class="mt-3 text-sm text-neutral-400 leading-relaxed font-medium">London System, Caro-Kann and Slav as level maps. Each line is walked through with the plan behind every move, then trained from memory for up to three stars.</p>
+    </article>
+
+    <article class="gsap-card group relative flex flex-col bg-neutral-900/40 hover:bg-neutral-900/80 rounded-3xl p-6 md:p-8 transition-colors duration-500 overflow-hidden">
+      <div class="phone mx-auto w-full max-w-[260px] rounded-[1.75rem] overflow-hidden border border-white/10 mb-8 transform group-hover:-translate-y-1 transition-transform duration-500">
+        <img src="img/chess-open/drill.webp" alt="Position drill in strict mode: only the course move counts" loading="lazy" class="w-full h-full object-cover object-top" />
+      </div>
+      <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">02 · Drill</span>
+      <h3 class="mt-3 text-2xl font-black tracking-tight uppercase text-white">One exact move</h3>
+      <p class="mt-3 text-sm text-neutral-400 leading-relaxed font-medium">Quick positions from the lines you know. Strict mode accepts only the course move — no “also good” detours — so the repertoire sticks exactly as written.</p>
+    </article>
+
+    <article class="gsap-card group relative flex flex-col bg-neutral-900/40 hover:bg-neutral-900/80 rounded-3xl p-6 md:p-8 transition-colors duration-500 overflow-hidden">
+      <div class="phone mx-auto w-full max-w-[260px] rounded-[1.75rem] overflow-hidden border border-white/10 mb-8 transform group-hover:-translate-y-1 transition-transform duration-500">
+        <img src="img/chess-open/home.webp" alt="Home dashboard with suggestions: continue, warm-up, weak spots, coach game" loading="lazy" class="w-full h-full object-cover object-top" />
+      </div>
+      <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">03 · Memory</span>
+      <h3 class="mt-3 text-2xl font-black tracking-tight uppercase text-white">Weak spots first</h3>
+      <p class="mt-3 text-sm text-neutral-400 leading-relaxed font-medium">Every answer updates an FSRS-5 card for that position. Reviews come back right before you would forget, and the positions you miss most get their own session.</p>
+    </article>
+
+    <article class="gsap-card group relative flex flex-col bg-neutral-900/40 hover:bg-neutral-900/80 rounded-3xl p-6 md:p-8 transition-colors duration-500 overflow-hidden">
+      <div class="phone mx-auto w-full max-w-[260px] rounded-[1.75rem] overflow-hidden border border-white/10 mb-8 transform group-hover:-translate-y-1 transition-transform duration-500">
+        <img src="img/chess-open/coach.webp" alt="Playing with the coach: a move graded as an inaccuracy with the better move shown" loading="lazy" class="w-full h-full object-cover object-top" />
+      </div>
+      <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">04 · Coach</span>
+      <h3 class="mt-3 text-2xl font-black tracking-tight uppercase text-white">Play it out</h3>
+      <p class="mt-3 text-sm text-neutral-400 leading-relaxed font-medium">The game continues from the end of a learned line. Stockfish answers with human-like moves, grades each of yours and, after a mistake, shows the better move and lets you take it back.</p>
+    </article>
+
+    <article class="gsap-card group relative flex flex-col bg-neutral-900/40 hover:bg-neutral-900/80 rounded-3xl p-6 md:p-8 transition-colors duration-500 overflow-hidden">
+      <div class="phone mx-auto w-full max-w-[260px] rounded-[1.75rem] overflow-hidden border border-white/10 mb-8 transform group-hover:-translate-y-1 transition-transform duration-500">
+        <img src="img/chess-open/endgame.webp" alt="Endgame lesson: mate with the queen" loading="lazy" class="w-full h-full object-cover object-top" />
+      </div>
+      <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">05 · Endgames</span>
+      <h3 class="mt-3 text-2xl font-black tracking-tight uppercase text-white">Finish the game</h3>
+      <p class="mt-3 text-sm text-neutral-400 leading-relaxed font-medium">A 16-lesson course from basic mates to bishop and knight, plus endless generated positions to practise against the engine.</p>
+    </article>
+
+    <article class="gsap-card group relative flex flex-col bg-neutral-900/40 hover:bg-neutral-900/80 rounded-3xl p-6 md:p-8 transition-colors duration-500 overflow-hidden">
+      <div class="phone mx-auto w-full max-w-[260px] rounded-[1.75rem] overflow-hidden border border-white/10 mb-8 transform group-hover:-translate-y-1 transition-transform duration-500">
+        <img src="img/chess-open/openings.webp" alt="Opening course map with levels and stars" loading="lazy" class="w-full h-full object-cover object-top" />
+      </div>
+      <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">06 · Progress</span>
+      <h3 class="mt-3 text-2xl font-black tracking-tight uppercase text-white">Levels &amp; exams</h3>
+      <p class="mt-3 text-sm text-neutral-400 leading-relaxed font-medium">Stars, streaks and chapter exams. Progress is stored offline and synced between phone and browser with an e-mail code sign-in.</p>
+    </article>
+  </section>
+
+  <!-- Engineering -->
+  <section class="px-6 md:px-12 mx-auto max-w-7xl mt-32 mb-10">
+    <h2 class="gsap-fade text-4xl md:text-6xl font-black tracking-tighter uppercase text-white">Under the hood</h2>
+    <p class="gsap-fade mt-3 text-base md:text-lg text-neutral-500 font-bold max-w-2xl">One TypeScript codebase for Android and a static web build.</p>
+  </section>
+
+  <section class="px-6 md:px-12 mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="gsap-card bg-neutral-900/40 rounded-3xl p-8 md:p-10">
+      <h3 class="text-xl font-black tracking-tight uppercase text-white">Architecture</h3>
+      <ul class="mt-6 space-y-4 text-sm text-neutral-400 font-medium leading-relaxed">
+        <li class="flex gap-3"><span class="text-neutral-600 font-mono">—</span><span>npm-workspaces monorepo: an Expo Router app, a pure-logic <span class="font-mono text-neutral-300">core</span> package and a <span class="font-mono text-neutral-300">ui</span> design system with theme tokens.</span></li>
+        <li class="flex gap-3"><span class="text-neutral-600 font-mono">—</span><span>Chess rules, opening trees, FSRS-5 scheduling, move grading and accuracy live in <span class="font-mono text-neutral-300">core</span> — no React imports, every function unit-tested.</span></li>
+        <li class="flex gap-3"><span class="text-neutral-600 font-mono">—</span><span>Opening courses are data packs built by a pipeline that validates every line and stores Stockfish evaluations for each move.</span></li>
+        <li class="flex gap-3"><span class="text-neutral-600 font-mono">—</span><span>Own board component with drag and tap input, arrows and animations on the UI thread (Reanimated).</span></li>
+      </ul>
+    </div>
+    <div class="gsap-card bg-neutral-900/40 rounded-3xl p-8 md:p-10">
+      <h3 class="text-xl font-black tracking-tight uppercase text-white">Engine &amp; platform</h3>
+      <ul class="mt-6 space-y-4 text-sm text-neutral-400 font-medium leading-relaxed">
+        <li class="flex gap-3"><span class="text-neutral-600 font-mono">—</span><span>Stockfish runs locally: a native build on Android, WebAssembly in a worker on the web. No server, works offline.</span></li>
+        <li class="flex gap-3"><span class="text-neutral-600 font-mono">—</span><span>Game accuracy follows the Lichess method: win-probability loss per move, volatility-weighted and harmonic means.</span></li>
+        <li class="flex gap-3"><span class="text-neutral-600 font-mono">—</span><span>Statically exported PWA on GitHub Pages: installable on iPhone and desktop, cached by a service worker.</span></li>
+        <li class="flex gap-3"><span class="text-neutral-600 font-mono">—</span><span>Optional Supabase sync, six app themes, board and piece sets, sounds and haptics, UI in Russian, Ukrainian, Polish and English.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="px-6 md:px-12 mx-auto max-w-7xl mt-10">
+    <div class="gsap-fade flex flex-wrap gap-2">
+      <span class="font-mono text-[11px] px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">TypeScript</span>
+      <span class="font-mono text-[11px] px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">React Native</span>
+      <span class="font-mono text-[11px] px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Expo Router</span>
+      <span class="font-mono text-[11px] px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Reanimated</span>
+      <span class="font-mono text-[11px] px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Zustand</span>
+      <span class="font-mono text-[11px] px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Stockfish · WASM</span>
+      <span class="font-mono text-[11px] px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">FSRS-5</span>
+      <span class="font-mono text-[11px] px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Supabase</span>
+      <span class="font-mono text-[11px] px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Jest</span>
+      <span class="font-mono text-[11px] px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">i18next</span>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="px-6 md:px-12 mx-auto max-w-7xl mt-32">
+    <div class="gsap-card frame relative rounded-3xl bg-neutral-900/60 p-10 md:p-16 overflow-hidden">
+      <div class="board-glow"></div>
+      <div class="relative z-10 flex flex-col md:flex-row md:items-end md:justify-between gap-10">
+        <div>
+          <h2 class="text-4xl md:text-6xl font-black tracking-tighter uppercase text-white leading-none">Try it<br />in the browser</h2>
+          <p class="mt-5 text-base md:text-lg text-neutral-400 font-bold max-w-md">Free, no account needed, no ads. Add it to the home screen to use it like an app.</p>
+        </div>
+        <div class="flex flex-wrap gap-4">
+          <a href="https://vadymzelenko.github.io/ChessOpenApp/" target="_blank" rel="noopener" class="group inline-flex items-center gap-3 bg-white text-black rounded-full px-7 py-4 text-xs font-black uppercase tracking-widest hover:bg-neutral-200 transition-colors">
+            Open the app
+            <svg class="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+          <a href="projects.html" class="inline-flex items-center gap-3 rounded-full px-7 py-4 text-xs font-black uppercase tracking-widest text-neutral-300 border border-white/15 hover:border-white/40 hover:text-white transition-colors">More projects</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-white/5 py-10 relative z-20 bg-neutral-950/80 backdrop-blur-md">
+  <div class="mx-auto flex flex-col md:flex-row items-center justify-between px-6 md:px-12 max-w-7xl text-xs font-bold text-neutral-500 uppercase tracking-widest gap-4">
+    <p>VADYM ZELENKO © 2026</p>
+    <div class="flex gap-6">
+      <a href="projects.html" class="hover:text-white transition-colors">PROJECTS</a>
+      <a href="https://github.com/vadymzelenko" target="_blank" rel="noopener" class="hover:text-white transition-colors">GITHUB</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.utils.toArray('.gsap-fade').forEach(el => {
+    gsap.fromTo(el,
+            { opacity: 0, y: 30 },
+            { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%" } }
+    )
+  });
+
+  gsap.utils.toArray('.gsap-card').forEach((card, i) => {
+    gsap.fromTo(card,
+            { opacity: 0, y: 50 },
+            { opacity: 1, y: 0, duration: 0.8, delay: (i % 3) * 0.08, ease: "power3.out", scrollTrigger: { trigger: card, start: "top 92%" } }
+    );
+  });
+
+  const hamburger = document.getElementById('hamburger'), mobileNav = document.getElementById('mobileNav');
+  let isNavOpen = false;
+  hamburger.addEventListener('click', () => {
+    isNavOpen = !isNavOpen;
+    hamburger.innerText = isNavOpen ? 'CLOSE' : 'MENU';
+    mobileNav.style.opacity = isNavOpen ? '1' : '0';
+    mobileNav.style.pointerEvents = isNavOpen ? 'auto' : 'none';
+    document.body.style.overflow = isNavOpen ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => { if(isNavOpen) hamburger.click(); }));
+</script>
+</body>
+</html>

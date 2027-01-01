@@ -10,11 +10,12 @@ Live: https://about-me-pi-five.vercel.app
 |---|---|
 | `index.html` | Main page: introduction, work in progress, skills, contact |
 | `projects.html` | Selected projects with links to live versions and source code |
+| `chess-open.html` | Project page: Chess Open, a chess opening trainer |
 | `resume-download/` | Printable résumé page |
 
 ## Stack
 
-Static HTML, CSS and plain JavaScript with self-hosted Geist fonts. No build step, no CDN: the site can be served by any static host.
+Static HTML, CSS and plain JavaScript with self-hosted Geist fonts. No build step: the site can be served by any static host.
 
 | File | What it does |
 |---|---|
@@ -26,6 +27,8 @@ Static HTML, CSS and plain JavaScript with self-hosted Geist fonts. No build ste
 ```bash
 npx serve .
 ```
+
+`chess-open.html` still uses Tailwind and GSAP from a CDN.
 
 ## Holiday themes
 
