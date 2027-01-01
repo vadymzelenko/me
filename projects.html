@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Базовое SEO -->
-  <title>Vadym Zelenko (Вадим Зеленько) | Full-stack Developer</title>
+  <title>Projects | Vadym Zelenko (Вадим Зеленько)</title>
   <meta name="description" content="Portfolio of Vadym Zelenko (Вадим Зеленько / Вадик Зеленько) — Full-stack developer, Python & React engineer, and hardware maker. Custom web applications and cyberdecks." />
 
   <!-- Open Graph -->
@@ -16,456 +16,186 @@
   <meta property="og:url" content="https://vzbb.site/" />
   <meta property="og:site_name" content="Vadym Zelenko Portfolio" />
 
-  <!-- Шрифты и Tailwind -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-sans/style.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-mono/style.css">
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Конфиг Tailwind -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Geist', 'sans-serif'], mono: ['Geist Mono', 'monospace'] },
-          colors: { neutral: { 400: '#888888', 500: '#666666', 800: '#222222', 900: '#111111', 950: '#050505' } }
-        }
-      }
-    }
-  </script>
-
-  <!-- Стили страницы -->
-  <style>
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #050505; }
-    ::-webkit-scrollbar-thumb { background: #333333; border-radius: 10px; }
-
-    .noise-bg {
-      position: fixed; inset: 0; z-index: 10; pointer-events: none; opacity: 0.04;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    }
-
-    .grid-pattern {
-      position: fixed; inset: 0; z-index: 1; pointer-events: none;
-      background-size: 50px 50px;
-      background-image:
-              linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
-    }
-
-    /* Эффект свечения для карточек при наведении */
-    .project-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(to bottom right, rgba(255,255,255,0.1), transparent);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0.3;
-      transition: opacity 0.5s ease;
-    }
-    .project-card:hover::before {
-      opacity: 1;
-      background: linear-gradient(to bottom right, rgba(255,255,255,0.4), rgba(255,255,255,0.05));
-    }
-  </style>
+  <link rel="icon" href="img/favicon.ico" />
+  <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/site.css" />
+  <!-- Тема праздника ставится до отрисовки, чтобы цвета не мигали -->
+  <script src="assets/holidays.js"></script>
+  <script src="assets/site.js" defer></script>
 </head>
 
-<body class="bg-neutral-950 text-neutral-50 antialiased overflow-x-hidden font-sans selection:bg-white selection:text-black">
-<div class="grid-pattern"></div>
-<div class="noise-bg"></div>
-
-<!-- Навигация -->
-<header class="fixed top-0 z-40 w-full bg-neutral-950/80 backdrop-blur-xl border-b border-white/5">
-  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 md:px-12">
-    <a href="index.html" class="text-2xl font-black tracking-tighter">VZ.</a>
-    <nav class="hidden md:block">
-      <ul class="flex gap-8 text-sm font-bold text-neutral-400 uppercase tracking-widest">
-        <li><a href="index.html" class="hover:text-white transition-colors">Main</a></li>
-      </ul>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Vadym Zelenko, home">VZ.</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#contact">Contact</a>
     </nav>
-    <button id="hamburger" class="md:hidden text-sm font-bold text-neutral-400 uppercase tracking-widest focus:outline-none hover:text-white transition-colors">Menu</button>
+    <button class="fx-toggle" type="button" aria-label="Holiday effects" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16v5M16.500 18.500h5"/></svg></button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 </header>
-
-<div id="mobileNav" class="fixed inset-0 z-30 bg-neutral-950 flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500">
-  <ul class="flex flex-col gap-10 text-5xl font-black text-center tracking-tight uppercase">
-    <li><a href="index.html" class="mobile-link text-white">Main</a></li>
-    <li><a href="index.html#skills" class="mobile-link text-neutral-400 hover:text-white">Skills</a></li>
-    <li><a href="index.html#contact" class="mobile-link text-neutral-400 hover:text-white">Contact</a></li>
-  </ul>
-</div>
-
-<main class="relative z-20 pt-40 pb-32">
-  <section class="px-6 md:px-12 mx-auto max-w-7xl mb-24">
-    <h1 class="gsap-fade text-6xl md:text-9xl font-black tracking-tighter text-white mb-6 uppercase leading-none">All Projects</h1>
-    <p class="gsap-fade text-xl md:text-2xl text-neutral-400 font-bold max-w-2xl">17 projects: mobile apps, engines and platforms, websites for real clients, games and experiments. Each one has its source code on GitHub, most have a live version.</p>
+<main id="main">
+  <section class="hero small">
+    <div class="wrap">
+      <span class="season-note"></span>
+      <h1>All projects</h1>
+      <p class="lead">17 projects: mobile apps, engines and platforms, websites for real clients, games and experiments. Each one has its source code on GitHub, most have a live version.</p>
+    </div>
+    <button class="prop" type="button"></button>
   </section>
 
-  <section class="px-6 md:px-12 mx-auto max-w-7xl  mb-10">
-    <h2 class="gsap-fade text-4xl md:text-6xl font-black tracking-tighter uppercase text-white">Products</h2>
-    <p class="gsap-fade mt-3 text-base md:text-lg text-neutral-500 font-bold">Apps that are released or in active development.</p>
+  <section class="section wrap">
+    <div class="head"><h2>Products</h2><p class="lead">Apps that are released or in active development.</p></div>
+    <div class="grid">
+      <article class="card w7">
+        <a class="shot" href="https://vadymzelenko.github.io/linux-learn/app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/linux-trainer.webp" width="1600" height="900" alt="Linux Terminal Trainer: screenshot" loading="lazy" style="--pos:0 0"></a>
+        <h3>Linux Terminal Trainer</h3>
+        <p>Android app that teaches the Linux command line in a simulated system: a bash parser, about 120 commands including Docker and git, 4 courses with 118 lessons and story missions. 459 engine tests, output matched byte for byte against real bash.</p>
+        <p class="stack">TypeScript · Expo · Zustand · Vitest</p>
+        <div class="links"><a href="https://vadymzelenko.github.io/linux-learn/app/" target="_blank" rel="noopener">Open live</a><a href="https://github.com/vadymzelenko/linux-learn" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+      <article class="card w5">
+        <a class="shot" href="https://vadymzelenko.github.io/ChessOpenApp/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/chess-open.webp" width="1200" height="750" alt="Chess Open: screenshot" loading="lazy" style="--pos:50% 20%"></a>
+        <h3><a href="chess-open.html">Chess Open</a></h3>
+        <p>Free chess opening trainer for Android and the web: three opening courses with explanations, FSRS spaced repetition of weak spots, a Stockfish coach that grades every move and on-device game analysis.</p>
+        <p class="stack">TypeScript · Expo · React Native</p>
+        <div class="links"><a href="https://vadymzelenko.github.io/ChessOpenApp/" target="_blank" rel="noopener">Open live</a><a href="https://github.com/vadymzelenko/ChessOpenApp" target="_blank" rel="noopener">Source code</a><a href="chess-open.html">Details</a></div>
+      </article>
+      <article class="card w5">
+        <a class="shot" href="https://note-ai-henna.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg class="pic" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" style="background:#4b2e83" role="img" aria-label="Illustration: a mind map of tasks and notes"><path d="M600 280C415 280 415 140 230 140" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4"/><path d="M600 280C405 280 405 290 210 290" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4"/><path d="M600 280C425 280 425 440 250 440" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4"/><path d="M600 280C780 280 780 130 960 130" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4"/><path d="M600 280C795 280 795 290 990 290" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4"/><path d="M600 280C775 280 775 440 950 440" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4"/><rect x="125" y="102" width="210" height="76" rx="20" fill="#59c3ff"/><rect x="155" y="126" width="110" height="9" rx="4" fill="#111" opacity=".6"/><rect x="155" y="146" width="70" height="9" rx="4" fill="#111" opacity=".35"/><rect x="105" y="252" width="210" height="76" rx="20" fill="#7ee08a"/><rect x="135" y="276" width="128" height="9" rx="4" fill="#111" opacity=".6"/><rect x="135" y="296" width="100" height="9" rx="4" fill="#111" opacity=".35"/><rect x="145" y="402" width="210" height="76" rx="20" fill="#ff8fab"/><rect x="175" y="426" width="146" height="9" rx="4" fill="#111" opacity=".6"/><rect x="175" y="446" width="70" height="9" rx="4" fill="#111" opacity=".35"/><rect x="855" y="92" width="210" height="76" rx="20" fill="#ffd34e"/><rect x="885" y="116" width="110" height="9" rx="4" fill="#111" opacity=".6"/><rect x="885" y="136" width="100" height="9" rx="4" fill="#111" opacity=".35"/><rect x="885" y="252" width="210" height="76" rx="20" fill="#c58bff"/><rect x="915" y="276" width="128" height="9" rx="4" fill="#111" opacity=".6"/><rect x="915" y="296" width="70" height="9" rx="4" fill="#111" opacity=".35"/><rect x="845" y="402" width="210" height="76" rx="20" fill="#ff9f5a"/><rect x="875" y="426" width="146" height="9" rx="4" fill="#111" opacity=".6"/><rect x="875" y="446" width="100" height="9" rx="4" fill="#111" opacity=".35"/><rect x="470" y="225" width="260" height="110" rx="28" fill="#fff"/><path d="M510 280l18 18 34-38" fill="none" stroke="#4b2e83" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><rect x="585" y="262" width="105" height="12" rx="6" fill="#4b2e83"/><rect x="585" y="286" width="70" height="12" rx="6" fill="#4b2e83" opacity=".5"/></svg></a>
+        <h3>NodeFlow</h3>
+        <p>Tasks, notes, links and project mind maps with offline autosave, file previews, annotations and printable PDF reports.</p>
+        <p class="stack">JavaScript · Supabase · PWA</p>
+        <div class="links"><a href="https://note-ai-henna.vercel.app" target="_blank" rel="noopener">Open live</a><a href="https://github.com/vadymzelenko/noteAI" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+      <article class="card w7">
+        <a class="shot" href="https://templates-store-alpha.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/template-store.webp" width="1200" height="675" alt="Template Store: screenshot" loading="lazy" style="--pos:0 0"></a>
+        <h3>Template Store</h3>
+        <p>Storefront of website templates for small businesses: smart search across 300 niches, filters, live demos with online booking, and an order wizard that sends a ready brief to Telegram.</p>
+        <p class="stack">Next.js · Tailwind · Framer Motion</p>
+        <div class="links"><a href="https://templates-store-alpha.vercel.app/" target="_blank" rel="noopener">Open live</a><a href="https://github.com/vadymzelenko/templates_store" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+    </div>
   </section>
-  <section class="px-6 md:px-12 mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-2 gap-6">
-    <article class="gsap-card project-card group relative flex flex-col justify-between bg-neutral-900/40 hover:bg-neutral-900/80 backdrop-blur-sm rounded-3xl p-8 md:p-10 transition-all duration-500 overflow-hidden min-h-[360px]">
-      <div class="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      <div class="relative z-10">
-        <div class="flex justify-between items-center mb-8">
-          <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">01</span>
-          <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Mobile App</span>
-        </div>
-        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase text-white">Linux Terminal Trainer</h3>
-        <p class="text-sm text-neutral-400 leading-relaxed font-medium max-w-md">Android app that teaches the Linux command line in a simulated system: a bash parser, about 120 commands including Docker and git, 4 courses with 118 lessons and story missions. 459 engine tests, output matched byte for byte against real bash.</p>
-        <p class="mt-5 font-mono text-[11px] text-neutral-500 uppercase tracking-widest">TypeScript · Expo · Zustand · Vitest</p>
-      </div>
-      <div class="relative z-10 flex gap-6 text-xs font-bold uppercase tracking-widest mt-12">
-        <a href="https://vadymzelenko.github.io/linux-learn/app/" target="_blank" rel="noopener" class="text-white border-b border-white/30 hover:border-white pb-1 transition-all flex items-center gap-2 group/link">
-          Live <svg class="w-3 h-3 transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
-        <a href="https://github.com/vadymzelenko/linux-learn" target="_blank" rel="noopener" class="text-neutral-500 hover:text-white transition-colors flex items-center gap-2">Source</a>
-      </div>
-    </article>
-    <article class="gsap-card project-card group relative flex flex-col justify-between bg-neutral-900/40 hover:bg-neutral-900/80 backdrop-blur-sm rounded-3xl p-8 md:p-10 transition-all duration-500 overflow-hidden min-h-[360px]">
-      <div class="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      <div class="relative z-10">
-        <div class="flex justify-between items-center mb-8">
-          <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">02</span>
-          <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Mobile App</span>
-        </div>
-        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase text-white"><a href="chess-open.html" class="hover:text-neutral-300 transition-colors">Chess Open</a></h3>
-        <p class="text-sm text-neutral-400 leading-relaxed font-medium max-w-md">Free chess opening trainer for Android and the web: three opening courses with explanations, FSRS spaced repetition of weak spots, a Stockfish coach that grades every move and on-device game analysis.</p>
-        <p class="mt-5 font-mono text-[11px] text-neutral-500 uppercase tracking-widest">TypeScript · Expo · React Native</p>
-      </div>
-      <div class="relative z-10 flex gap-6 text-xs font-bold uppercase tracking-widest mt-12">
-        <a href="https://vadymzelenko.github.io/ChessOpenApp/" target="_blank" rel="noopener" class="text-white border-b border-white/30 hover:border-white pb-1 transition-all flex items-center gap-2 group/link">
-          Live <svg class="w-3 h-3 transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
-        <a href="https://github.com/vadymzelenko/ChessOpenApp" target="_blank" rel="noopener" class="text-neutral-500 hover:text-white transition-colors flex items-center gap-2">Source</a>
-        <a href="chess-open.html" class="text-neutral-500 hover:text-white transition-colors flex items-center gap-2">Details</a>
-      </div>
-    </article>
-    <article class="gsap-card project-card group relative flex flex-col justify-between bg-neutral-900/40 hover:bg-neutral-900/80 backdrop-blur-sm rounded-3xl p-8 md:p-10 transition-all duration-500 overflow-hidden min-h-[360px]">
-      <div class="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      <div class="relative z-10">
-        <div class="flex justify-between items-center mb-8">
-          <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">03</span>
-          <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Business</span>
-        </div>
-        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase text-white">Template Store</h3>
-        <p class="text-sm text-neutral-400 leading-relaxed font-medium max-w-md">Storefront of website templates for small businesses: smart search across 300 niches, filters, live demos with online booking, and an order wizard that sends a ready brief to Telegram.</p>
-        <p class="mt-5 font-mono text-[11px] text-neutral-500 uppercase tracking-widest">Next.js · Tailwind · Framer Motion</p>
-      </div>
-      <div class="relative z-10 flex gap-6 text-xs font-bold uppercase tracking-widest mt-12">
-        <a href="https://templates-store-alpha.vercel.app/" target="_blank" rel="noopener" class="text-white border-b border-white/30 hover:border-white pb-1 transition-all flex items-center gap-2 group/link">
-          Live <svg class="w-3 h-3 transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
-        <a href="https://github.com/vadymzelenko/templates_store" target="_blank" rel="noopener" class="text-neutral-500 hover:text-white transition-colors flex items-center gap-2">Source</a>
-      </div>
-    </article>
-    <article class="gsap-card project-card group relative flex flex-col justify-between bg-neutral-900/40 hover:bg-neutral-900/80 backdrop-blur-sm rounded-3xl p-8 md:p-10 transition-all duration-500 overflow-hidden min-h-[360px]">
-      <div class="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      <div class="relative z-10">
-        <div class="flex justify-between items-center mb-8">
-          <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">04</span>
-          <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Web App</span>
-        </div>
-        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase text-white">NodeFlow</h3>
-        <p class="text-sm text-neutral-400 leading-relaxed font-medium max-w-md">Tasks, notes, links and project mind maps with offline autosave, file previews, annotations and printable PDF reports.</p>
-        <p class="mt-5 font-mono text-[11px] text-neutral-500 uppercase tracking-widest">JavaScript · Supabase · PWA</p>
-      </div>
-      <div class="relative z-10 flex gap-6 text-xs font-bold uppercase tracking-widest mt-12">
-        <a href="https://note-ai-henna.vercel.app" target="_blank" rel="noopener" class="text-white border-b border-white/30 hover:border-white pb-1 transition-all flex items-center gap-2 group/link">
-          Live <svg class="w-3 h-3 transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
-        <a href="https://github.com/vadymzelenko/noteAI" target="_blank" rel="noopener" class="text-neutral-500 hover:text-white transition-colors flex items-center gap-2">Source</a>
-      </div>
-    </article>
+
+  <section class="section wrap" style="padding-top:0">
+    <div class="head"><h2>Engineering</h2><p class="lead">Engines, platforms and data projects.</p></div>
+    <div class="grid">
+      <article class="card w7">
+        <a class="shot" href="https://vadymzelenko.github.io/chess-engine/game_site/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/chess-engine.webp" width="1180" height="737" alt="Chess Engine: screenshot" loading="lazy" style="--pos:0 0"></a>
+        <h3>Chess Engine</h3>
+        <p>Two engines end to end: alpha-beta search with a Texel-tuned evaluation trained on 3M Lichess positions, and an AlphaZero-style network with batched Monte Carlo tree search, playable on Lichess.</p>
+        <p class="stack">Python · PyTorch · NumPy</p>
+        <div class="links"><a href="https://vadymzelenko.github.io/chess-engine/game_site/" target="_blank" rel="noopener">Open live</a><a href="https://github.com/vadymzelenko/chess-engine" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+      <article class="card w5">
+        <a class="shot" href="https://onlinecompiler-895n.onrender.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/online-compiler.webp" width="1200" height="750" alt="Online Compiler: screenshot" loading="lazy" style="--pos:0 0"></a>
+        <h3>Online Compiler</h3>
+        <p>Code execution for Python, C++ and JavaScript in isolated Docker containers with a Celery and Redis queue, plus a WebContainer IDE and a mobile IDE server.</p>
+        <p class="stack">FastAPI · Celery · Docker · Next.js</p>
+        <div class="links"><a href="https://onlinecompiler-895n.onrender.com/" target="_blank" rel="noopener">Open live</a><a href="https://github.com/vadymzelenko/OnlineCompiler" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+      <article class="card w5">
+        <a class="shot" href="https://www.npmjs.com/package/@vzbb-db-system/core" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg class="pic" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" style="background:#12786a" role="img" aria-label="Illustration: a week of booking slots"><rect x="118" y="70" width="60" height="12" rx="6" fill="#fff" opacity=".6"/><rect x="118" y="108" width="124" height="80" rx="14" fill="#fff" opacity="0.9"/><rect x="118" y="206" width="124" height="80" rx="14" fill="#0a4a42" opacity="1"/><rect x="118" y="304" width="124" height="80" rx="14" fill="#fff" opacity="0.9"/><rect x="118" y="402" width="124" height="80" rx="14" fill="#fff" opacity="0.9"/><rect x="258" y="70" width="60" height="12" rx="6" fill="#fff" opacity=".6"/><rect x="258" y="108" width="124" height="80" rx="14" fill="#fff" opacity="0.9"/><rect x="258" y="206" width="124" height="80" rx="14" fill="#fff" opacity="0.9"/><rect x="258" y="304" width="124" height="80" rx="14" fill="#fff" opacity="0.9"/><rect x="258" y="402" width="124" height="80" rx="14" fill="#0a4a42" opacity="1"/><rect x="398" y="70" width="60" height="12" rx="6" fill="#fff" opacity=".6"/><rect x="398" y="108" width="124" height="80" rx="14" fill="#0a4a42" opacity="1"/><rect x="398" y="206" width="124" height="80" rx="14" fill="#fff" opacity="0.9"/><rect x="398" y="304" width="124" height="80" rx="14" fill="#0a4a42" opacity="1"/><rect x="398" y="402" width="124" height="80" rx="14" fill="#fff" opacity="0.9"/><rect x="538" y="70" width="60" height="12" rx="6" fill="#fff" opacity=".6"/><rect x="538" y="108" width="124" height="80" rx="14" fill="#fff" opacity="0.9"/><rect x="538" y="206" width="124" height="80" rx="14" fill="#ffd34e" opacity="1"/><rect x="538" y="304" width="124" height="80" rx="14" fill="#fff" opacity="0.9"/><rect x="538" y="402" width="124" height="80" rx="14" fill="#0a4a42" opacity="1"/><rect x="678" y="70" width="60" height="12" rx="6" fill="#fff" opacity=".6"/><rect x="678" y="108" width="124" height="80" rx="14" fill="#fff" opacity="0.9"/><rect x="678" y="206" width="124" height="80" rx="14" fill="#0a4a42" opacity="1"/><rect x="678" y="304" width="124" height="80" rx="14" fill="#fff" opacity="0.9"/><rect x="678" y="402" width="124" height="80" rx="14" fill="#fff" opacity="0.9"/><rect x="818" y="70" width="60" height="12" rx="6" fill="#fff" opacity=".6"/><rect x="818" y="108" width="124" height="80" rx="14" fill="#fff" opacity="0.9"/><rect x="818" y="206" width="124" height="80" rx="14" fill="#fff" opacity="0.9"/><rect x="818" y="304" width="124" height="80" rx="14" fill="#fff" opacity="0.9"/><rect x="818" y="402" width="124" height="80" rx="14" fill="#0a4a42" opacity="1"/><rect x="958" y="70" width="60" height="12" rx="6" fill="#fff" opacity=".6"/><rect x="958" y="108" width="124" height="80" rx="14" fill="#0a4a42" opacity="1"/><rect x="958" y="206" width="124" height="80" rx="14" fill="#fff" opacity="0.9"/><rect x="958" y="304" width="124" height="80" rx="14" fill="#0a4a42" opacity="1"/><rect x="958" y="402" width="124" height="80" rx="14" fill="#fff" opacity="0.9"/><path d="M576 246l18 18 36-40" fill="none" stroke="#2b2004" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <h3>Booking Engine</h3>
+        <p>Headless booking engine and mini-CRM: availability, slot locking, email confirmation, magic-link sign-in, multi-tenant storage.</p>
+        <p class="stack">TypeScript · Supabase</p>
+        <div class="links"><a href="https://www.npmjs.com/package/@vzbb-db-system/core" target="_blank" rel="noopener">View on npm</a><a href="https://github.com/vadymzelenko/booking-engine" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+      <article class="card w7">
+        <a class="shot" href="https://visualization-simple-wikipedia.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg class="pic" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" style="background:#0d1a33" role="img" aria-label="Illustration: clusters of linked articles"><path d="M250 300L280 335" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L195 291" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L303 269" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L232 361" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L216 240" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L325 325" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L172 329" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L288 227" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L278 381" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L166 256" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L349 280" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L189 378" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L236 202" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L336 366" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L134 304" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L335 223" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L244 411" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L169 212" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L378 316" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L142 368" stroke="#59c3ff" stroke-opacity=".35"/><path d="M250 300L280 180" stroke="#59c3ff" stroke-opacity=".35"/><path d="M520 170L545 199" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L474 163" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L564 144" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L505 220" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L491 120" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L582 191" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L455 194" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L551 109" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L543 237" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L450 133" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L603 154" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L469 235" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L508 88" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L592 225" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L423 174" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L591 106" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L515 263" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L453 97" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L627 183" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L430 227" stroke="#ff8fab" stroke-opacity=".35"/><path d="M520 170L545 70" stroke="#ff8fab" stroke-opacity=".35"/><path d="M640 400L672 438" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L580 390" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L698 367" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L621 466" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L603 335" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L721 427" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L555 432" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L681 321" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L670 488" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L549 352" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L747 379" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L574 485" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L625 294" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L733 471" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L514 405" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L732 317" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L634 521" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L553 305" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L778 417" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L523 474" stroke="#ffd34e" stroke-opacity=".35"/><path d="M640 400L672 270" stroke="#ffd34e" stroke-opacity=".35"/><path d="M960 250L992 288" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L900 240" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L1018 217" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L941 316" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L923 185" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L1041 277" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L875 282" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L1001 171" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L990 338" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L869 202" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L1067 229" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L894 335" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L945 144" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L1053 321" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L834 255" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L1052 167" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L954 371" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L873 155" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L1098 267" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L843 324" stroke="#7ee08a" stroke-opacity=".35"/><path d="M960 250L992 120" stroke="#7ee08a" stroke-opacity=".35"/><path d="M250 300L520 170L640 400L960 250" fill="none" stroke="#fff" stroke-width="4"/><circle cx="250" cy="300" r="15" fill="#59c3ff"/><circle cx="280" cy="335" r="5" fill="#59c3ff"/><circle cx="195" cy="291" r="7" fill="#59c3ff"/><circle cx="303" cy="269" r="4" fill="#59c3ff"/><circle cx="232" cy="361" r="9" fill="#59c3ff"/><circle cx="216" cy="240" r="9" fill="#59c3ff"/><circle cx="325" cy="325" r="5" fill="#59c3ff"/><circle cx="172" cy="329" r="4" fill="#59c3ff"/><circle cx="288" cy="227" r="4" fill="#59c3ff"/><circle cx="278" cy="381" r="4" fill="#59c3ff"/><circle cx="166" cy="256" r="9" fill="#59c3ff"/><circle cx="349" cy="280" r="7" fill="#59c3ff"/><circle cx="189" cy="378" r="4" fill="#59c3ff"/><circle cx="236" cy="202" r="5" fill="#59c3ff"/><circle cx="336" cy="366" r="7" fill="#59c3ff"/><circle cx="134" cy="304" r="7" fill="#59c3ff"/><circle cx="335" cy="223" r="5" fill="#59c3ff"/><circle cx="244" cy="411" r="4" fill="#59c3ff"/><circle cx="169" cy="212" r="7" fill="#59c3ff"/><circle cx="378" cy="316" r="5" fill="#59c3ff"/><circle cx="142" cy="368" r="4" fill="#59c3ff"/><circle cx="280" cy="180" r="7" fill="#59c3ff"/><circle cx="520" cy="170" r="15" fill="#ff8fab"/><circle cx="545" cy="199" r="7" fill="#ff8fab"/><circle cx="474" cy="163" r="5" fill="#ff8fab"/><circle cx="564" cy="144" r="5" fill="#ff8fab"/><circle cx="505" cy="220" r="7" fill="#ff8fab"/><circle cx="491" cy="120" r="7" fill="#ff8fab"/><circle cx="582" cy="191" r="7" fill="#ff8fab"/><circle cx="455" cy="194" r="4" fill="#ff8fab"/><circle cx="551" cy="109" r="7" fill="#ff8fab"/><circle cx="543" cy="237" r="9" fill="#ff8fab"/><circle cx="450" cy="133" r="5" fill="#ff8fab"/><circle cx="603" cy="154" r="5" fill="#ff8fab"/><circle cx="469" cy="235" r="5" fill="#ff8fab"/><circle cx="508" cy="88" r="9" fill="#ff8fab"/><circle cx="592" cy="225" r="7" fill="#ff8fab"/><circle cx="423" cy="174" r="4" fill="#ff8fab"/><circle cx="591" cy="106" r="7" fill="#ff8fab"/><circle cx="515" cy="263" r="4" fill="#ff8fab"/><circle cx="453" cy="97" r="7" fill="#ff8fab"/><circle cx="627" cy="183" r="7" fill="#ff8fab"/><circle cx="430" cy="227" r="5" fill="#ff8fab"/><circle cx="545" cy="70" r="9" fill="#ff8fab"/><circle cx="640" cy="400" r="15" fill="#ffd34e"/><circle cx="672" cy="438" r="9" fill="#ffd34e"/><circle cx="580" cy="390" r="7" fill="#ffd34e"/><circle cx="698" cy="367" r="9" fill="#ffd34e"/><circle cx="621" cy="466" r="9" fill="#ffd34e"/><circle cx="603" cy="335" r="5" fill="#ffd34e"/><circle cx="721" cy="427" r="5" fill="#ffd34e"/><circle cx="555" cy="432" r="7" fill="#ffd34e"/><circle cx="681" cy="321" r="7" fill="#ffd34e"/><circle cx="670" cy="488" r="4" fill="#ffd34e"/><circle cx="549" cy="352" r="4" fill="#ffd34e"/><circle cx="747" cy="379" r="4" fill="#ffd34e"/><circle cx="574" cy="485" r="9" fill="#ffd34e"/><circle cx="625" cy="294" r="7" fill="#ffd34e"/><circle cx="733" cy="471" r="9" fill="#ffd34e"/><circle cx="514" cy="405" r="7" fill="#ffd34e"/><circle cx="732" cy="317" r="5" fill="#ffd34e"/><circle cx="634" cy="521" r="5" fill="#ffd34e"/><circle cx="553" cy="305" r="4" fill="#ffd34e"/><circle cx="778" cy="417" r="9" fill="#ffd34e"/><circle cx="523" cy="474" r="5" fill="#ffd34e"/><circle cx="672" cy="270" r="9" fill="#ffd34e"/><circle cx="960" cy="250" r="15" fill="#7ee08a"/><circle cx="992" cy="288" r="7" fill="#7ee08a"/><circle cx="900" cy="240" r="5" fill="#7ee08a"/><circle cx="1018" cy="217" r="7" fill="#7ee08a"/><circle cx="941" cy="316" r="9" fill="#7ee08a"/><circle cx="923" cy="185" r="7" fill="#7ee08a"/><circle cx="1041" cy="277" r="5" fill="#7ee08a"/><circle cx="875" cy="282" r="7" fill="#7ee08a"/><circle cx="1001" cy="171" r="4" fill="#7ee08a"/><circle cx="990" cy="338" r="4" fill="#7ee08a"/><circle cx="869" cy="202" r="5" fill="#7ee08a"/><circle cx="1067" cy="229" r="7" fill="#7ee08a"/><circle cx="894" cy="335" r="5" fill="#7ee08a"/><circle cx="945" cy="144" r="4" fill="#7ee08a"/><circle cx="1053" cy="321" r="7" fill="#7ee08a"/><circle cx="834" cy="255" r="5" fill="#7ee08a"/><circle cx="1052" cy="167" r="7" fill="#7ee08a"/><circle cx="954" cy="371" r="9" fill="#7ee08a"/><circle cx="873" cy="155" r="4" fill="#7ee08a"/><circle cx="1098" cy="267" r="4" fill="#7ee08a"/><circle cx="843" cy="324" r="7" fill="#7ee08a"/><circle cx="992" cy="120" r="4" fill="#7ee08a"/></svg></a>
+        <h3>Simple Wikipedia Graph</h3>
+        <p>3D map of Simple English Wikipedia: articles as nodes, links as edges, Louvain topic clusters and the shortest link path between any two articles.</p>
+        <p class="stack">Next.js · PostgreSQL · Three.js</p>
+        <div class="links"><a href="https://visualization-simple-wikipedia.vercel.app/" target="_blank" rel="noopener">Open live</a><a href="https://github.com/vadymzelenko/visualization-simple-wikipedia" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+      <article class="card w7">
+        <a class="shot" href="https://github.com/vadymzelenko/portfolio_projects" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/cargo-analytics.webp" width="1200" height="750" alt="Cargo Analytics: screenshot" loading="lazy" style="--pos:0 0"></a>
+        <h3>Cargo Analytics</h3>
+        <p>Analytics dashboard for cargo tonnage: stacked charts, trends, faceted filters, record management and CSV or Excel export.</p>
+        <p class="stack">Next.js · TypeScript · Recharts · Supabase</p>
+        <div class="links"><a href="https://github.com/vadymzelenko/portfolio_projects" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+      <article class="card w5">
+        <a class="shot" href="https://github.com/vadymzelenko/Temporary-storage" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/temporary-storage.webp" width="800" height="500" alt="Temporary Storage: screenshot" loading="lazy" style="--pos:50% 40%"></a>
+        <h3>Temporary Storage</h3>
+        <p>File sharing with expiring links: multi-file upload, ZIP download, automatic cleanup of expired files.</p>
+        <p class="stack">React · Express · MongoDB · Supabase Storage</p>
+        <div class="links"><a href="https://github.com/vadymzelenko/Temporary-storage" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+    </div>
   </section>
-  <section class="px-6 md:px-12 mx-auto max-w-7xl mt-32 mb-10">
-    <h2 class="gsap-fade text-4xl md:text-6xl font-black tracking-tighter uppercase text-white">Engineering</h2>
-    <p class="gsap-fade mt-3 text-base md:text-lg text-neutral-500 font-bold">Engines, platforms and data projects.</p>
+
+  <section class="section wrap" style="padding-top:0">
+    <div class="head"><h2>Client work and online booking</h2><p class="lead">Websites built for real businesses.</p></div>
+    <div class="grid">
+      <article class="card w4">
+        <a class="shot" href="https://templates-store-beta.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/booking-crm.webp" width="1200" height="707" alt="Booking and CRM: screenshot" loading="lazy" style="--pos:0 0"></a>
+        <h3>Booking and CRM</h3>
+        <p>Ready-made online booking and client management for service businesses: landing page, booking form, client cabinet and admin CRM without passwords.</p>
+        <p class="stack">Next.js · Supabase · Nodemailer</p>
+        <div class="links"><a href="https://templates-store-beta.vercel.app/" target="_blank" rel="noopener">Open live</a><a href="https://github.com/vadymzelenko/templates_store/tree/supabase-crm-landings" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+      <article class="card w4">
+        <a class="shot" href="https://templates-store-alpha.vercel.app/projects/organizm/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/organizm.webp" width="1200" height="750" alt="ORGANIZM Fitness Club: screenshot" loading="lazy" style="--pos:0 40%"></a>
+        <h3>ORGANIZM Fitness Club</h3>
+        <p>Multi-page website for a sports club: schedule, coaches, memberships and gallery, with scroll animations.</p>
+        <p class="stack">HTML · Tailwind · GSAP</p>
+        <div class="links"><a href="https://templates-store-alpha.vercel.app/projects/organizm/index.html" target="_blank" rel="noopener">Open live</a><a href="https://github.com/vadymzelenko/organizm-23-serpnia-dev" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+      <article class="card w4 solo">
+        <a class="shot" href="https://templates-store-alpha.vercel.app/projects/enigma-photo/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/enigma-studio.webp" width="850" height="570" alt="Enigma Studio: screenshot" loading="lazy" style="--pos:0 100%"></a>
+        <h3>Enigma Studio</h3>
+        <p>Photographer website with a cinematic portfolio, price calculator and booking through a Telegram bot.</p>
+        <p class="stack">Next.js · GSAP · Lenis</p>
+        <div class="links"><a href="https://templates-store-alpha.vercel.app/projects/enigma-photo/" target="_blank" rel="noopener">Open live</a><a href="https://github.com/vadymzelenko/photo-web-site" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+    </div>
   </section>
-  <section class="px-6 md:px-12 mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-2 gap-6">
-    <article class="gsap-card project-card group relative flex flex-col justify-between bg-neutral-900/40 hover:bg-neutral-900/80 backdrop-blur-sm rounded-3xl p-8 md:p-10 transition-all duration-500 overflow-hidden min-h-[360px]">
-      <div class="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      <div class="relative z-10">
-        <div class="flex justify-between items-center mb-8">
-          <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">05</span>
-          <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">AI / Python</span>
-        </div>
-        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase text-white">Chess Engine</h3>
-        <p class="text-sm text-neutral-400 leading-relaxed font-medium max-w-md">Two engines end to end: alpha-beta search with a Texel-tuned evaluation trained on 3M Lichess positions, and an AlphaZero-style network with batched Monte Carlo tree search, playable on Lichess.</p>
-        <p class="mt-5 font-mono text-[11px] text-neutral-500 uppercase tracking-widest">Python · PyTorch · NumPy</p>
-      </div>
-      <div class="relative z-10 flex gap-6 text-xs font-bold uppercase tracking-widest mt-12">
-        <a href="https://vadymzelenko.github.io/chess-engine/game_site/" target="_blank" rel="noopener" class="text-white border-b border-white/30 hover:border-white pb-1 transition-all flex items-center gap-2 group/link">
-          Live <svg class="w-3 h-3 transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
-        <a href="https://github.com/vadymzelenko/chess-engine" target="_blank" rel="noopener" class="text-neutral-500 hover:text-white transition-colors flex items-center gap-2">Source</a>
-      </div>
-    </article>
-    <article class="gsap-card project-card group relative flex flex-col justify-between bg-neutral-900/40 hover:bg-neutral-900/80 backdrop-blur-sm rounded-3xl p-8 md:p-10 transition-all duration-500 overflow-hidden min-h-[360px]">
-      <div class="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      <div class="relative z-10">
-        <div class="flex justify-between items-center mb-8">
-          <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">06</span>
-          <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Platform</span>
-        </div>
-        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase text-white">Online Compiler</h3>
-        <p class="text-sm text-neutral-400 leading-relaxed font-medium max-w-md">Code execution for Python, C++ and JavaScript in isolated Docker containers with a Celery and Redis queue, plus a WebContainer IDE and a mobile IDE server.</p>
-        <p class="mt-5 font-mono text-[11px] text-neutral-500 uppercase tracking-widest">FastAPI · Celery · Docker · Next.js</p>
-      </div>
-      <div class="relative z-10 flex gap-6 text-xs font-bold uppercase tracking-widest mt-12">
-        <a href="https://onlinecompiler-895n.onrender.com/" target="_blank" rel="noopener" class="text-white border-b border-white/30 hover:border-white pb-1 transition-all flex items-center gap-2 group/link">
-          Live <svg class="w-3 h-3 transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
-        <a href="https://github.com/vadymzelenko/OnlineCompiler" target="_blank" rel="noopener" class="text-neutral-500 hover:text-white transition-colors flex items-center gap-2">Source</a>
-      </div>
-    </article>
-    <article class="gsap-card project-card group relative flex flex-col justify-between bg-neutral-900/40 hover:bg-neutral-900/80 backdrop-blur-sm rounded-3xl p-8 md:p-10 transition-all duration-500 overflow-hidden min-h-[360px]">
-      <div class="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      <div class="relative z-10">
-        <div class="flex justify-between items-center mb-8">
-          <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">07</span>
-          <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">npm Package</span>
-        </div>
-        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase text-white">Booking Engine</h3>
-        <p class="text-sm text-neutral-400 leading-relaxed font-medium max-w-md">Headless booking engine and mini-CRM: availability, slot locking, email confirmation, magic-link sign-in, multi-tenant storage.</p>
-        <p class="mt-5 font-mono text-[11px] text-neutral-500 uppercase tracking-widest">TypeScript · Supabase</p>
-      </div>
-      <div class="relative z-10 flex gap-6 text-xs font-bold uppercase tracking-widest mt-12">
-        <a href="https://www.npmjs.com/package/@vzbb-db-system/core" target="_blank" rel="noopener" class="text-white border-b border-white/30 hover:border-white pb-1 transition-all flex items-center gap-2 group/link">
-          Live <svg class="w-3 h-3 transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
-        <a href="https://github.com/vadymzelenko/booking-engine" target="_blank" rel="noopener" class="text-neutral-500 hover:text-white transition-colors flex items-center gap-2">Source</a>
-      </div>
-    </article>
-    <article class="gsap-card project-card group relative flex flex-col justify-between bg-neutral-900/40 hover:bg-neutral-900/80 backdrop-blur-sm rounded-3xl p-8 md:p-10 transition-all duration-500 overflow-hidden min-h-[360px]">
-      <div class="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      <div class="relative z-10">
-        <div class="flex justify-between items-center mb-8">
-          <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">08</span>
-          <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Data Viz</span>
-        </div>
-        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase text-white">Simple Wikipedia Graph</h3>
-        <p class="text-sm text-neutral-400 leading-relaxed font-medium max-w-md">3D map of Simple English Wikipedia: articles as nodes, links as edges, Louvain topic clusters and the shortest link path between any two articles.</p>
-        <p class="mt-5 font-mono text-[11px] text-neutral-500 uppercase tracking-widest">Next.js · PostgreSQL · Three.js</p>
-      </div>
-      <div class="relative z-10 flex gap-6 text-xs font-bold uppercase tracking-widest mt-12">
-        <a href="https://visualization-simple-wikipedia.vercel.app/" target="_blank" rel="noopener" class="text-white border-b border-white/30 hover:border-white pb-1 transition-all flex items-center gap-2 group/link">
-          Live <svg class="w-3 h-3 transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
-        <a href="https://github.com/vadymzelenko/visualization-simple-wikipedia" target="_blank" rel="noopener" class="text-neutral-500 hover:text-white transition-colors flex items-center gap-2">Source</a>
-      </div>
-    </article>
-    <article class="gsap-card project-card group relative flex flex-col justify-between bg-neutral-900/40 hover:bg-neutral-900/80 backdrop-blur-sm rounded-3xl p-8 md:p-10 transition-all duration-500 overflow-hidden min-h-[360px]">
-      <div class="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      <div class="relative z-10">
-        <div class="flex justify-between items-center mb-8">
-          <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">09</span>
-          <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Dashboard</span>
-        </div>
-        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase text-white">Cargo Analytics</h3>
-        <p class="text-sm text-neutral-400 leading-relaxed font-medium max-w-md">Analytics dashboard for cargo tonnage: stacked charts, trends, faceted filters, record management and CSV or Excel export.</p>
-        <p class="mt-5 font-mono text-[11px] text-neutral-500 uppercase tracking-widest">Next.js · TypeScript · Recharts · Supabase</p>
-      </div>
-      <div class="relative z-10 flex gap-6 text-xs font-bold uppercase tracking-widest mt-12">
-        <a href="https://github.com/vadymzelenko/portfolio_projects" target="_blank" rel="noopener" class="text-neutral-500 hover:text-white transition-colors flex items-center gap-2">Source</a>
-      </div>
-    </article>
-    <article class="gsap-card project-card group relative flex flex-col justify-between bg-neutral-900/40 hover:bg-neutral-900/80 backdrop-blur-sm rounded-3xl p-8 md:p-10 transition-all duration-500 overflow-hidden min-h-[360px]">
-      <div class="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      <div class="relative z-10">
-        <div class="flex justify-between items-center mb-8">
-          <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">10</span>
-          <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Web App</span>
-        </div>
-        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase text-white">Temporary Storage</h3>
-        <p class="text-sm text-neutral-400 leading-relaxed font-medium max-w-md">File sharing with expiring links: multi-file upload, ZIP download, automatic cleanup of expired files.</p>
-        <p class="mt-5 font-mono text-[11px] text-neutral-500 uppercase tracking-widest">React · Express · MongoDB · Supabase Storage</p>
-      </div>
-      <div class="relative z-10 flex gap-6 text-xs font-bold uppercase tracking-widest mt-12">
-        <a href="https://github.com/vadymzelenko/Temporary-storage" target="_blank" rel="noopener" class="text-neutral-500 hover:text-white transition-colors flex items-center gap-2">Source</a>
-      </div>
-    </article>
-  </section>
-  <section class="px-6 md:px-12 mx-auto max-w-7xl mt-32 mb-10">
-    <h2 class="gsap-fade text-4xl md:text-6xl font-black tracking-tighter uppercase text-white">Client work and online booking</h2>
-    <p class="gsap-fade mt-3 text-base md:text-lg text-neutral-500 font-bold">Websites built for real businesses.</p>
-  </section>
-  <section class="px-6 md:px-12 mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-2 gap-6">
-    <article class="gsap-card project-card group relative flex flex-col justify-between bg-neutral-900/40 hover:bg-neutral-900/80 backdrop-blur-sm rounded-3xl p-8 md:p-10 transition-all duration-500 overflow-hidden min-h-[360px]">
-      <div class="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      <div class="relative z-10">
-        <div class="flex justify-between items-center mb-8">
-          <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">11</span>
-          <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Online Booking</span>
-        </div>
-        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase text-white">Booking and CRM</h3>
-        <p class="text-sm text-neutral-400 leading-relaxed font-medium max-w-md">Ready-made online booking and client management for service businesses: landing page, booking form, client cabinet and admin CRM without passwords.</p>
-        <p class="mt-5 font-mono text-[11px] text-neutral-500 uppercase tracking-widest">Next.js · Supabase · Nodemailer</p>
-      </div>
-      <div class="relative z-10 flex gap-6 text-xs font-bold uppercase tracking-widest mt-12">
-        <a href="https://templates-store-beta.vercel.app/" target="_blank" rel="noopener" class="text-white border-b border-white/30 hover:border-white pb-1 transition-all flex items-center gap-2 group/link">
-          Live <svg class="w-3 h-3 transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
-        <a href="https://github.com/vadymzelenko/templates_store/tree/supabase-crm-landings" target="_blank" rel="noopener" class="text-neutral-500 hover:text-white transition-colors flex items-center gap-2">Source</a>
-      </div>
-    </article>
-    <article class="gsap-card project-card group relative flex flex-col justify-between bg-neutral-900/40 hover:bg-neutral-900/80 backdrop-blur-sm rounded-3xl p-8 md:p-10 transition-all duration-500 overflow-hidden min-h-[360px]">
-      <div class="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      <div class="relative z-10">
-        <div class="flex justify-between items-center mb-8">
-          <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">12</span>
-          <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Client Site</span>
-        </div>
-        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase text-white">ORGANIZM Fitness Club</h3>
-        <p class="text-sm text-neutral-400 leading-relaxed font-medium max-w-md">Multi-page website for a sports club: schedule, coaches, memberships and gallery, with scroll animations.</p>
-        <p class="mt-5 font-mono text-[11px] text-neutral-500 uppercase tracking-widest">HTML · Tailwind · GSAP</p>
-      </div>
-      <div class="relative z-10 flex gap-6 text-xs font-bold uppercase tracking-widest mt-12">
-        <a href="https://templates-store-alpha.vercel.app/projects/organizm/index.html" target="_blank" rel="noopener" class="text-white border-b border-white/30 hover:border-white pb-1 transition-all flex items-center gap-2 group/link">
-          Live <svg class="w-3 h-3 transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
-        <a href="https://github.com/vadymzelenko/organizm-23-serpnia-dev" target="_blank" rel="noopener" class="text-neutral-500 hover:text-white transition-colors flex items-center gap-2">Source</a>
-      </div>
-    </article>
-    <article class="gsap-card project-card group relative flex flex-col justify-between bg-neutral-900/40 hover:bg-neutral-900/80 backdrop-blur-sm rounded-3xl p-8 md:p-10 transition-all duration-500 overflow-hidden min-h-[360px]">
-      <div class="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      <div class="relative z-10">
-        <div class="flex justify-between items-center mb-8">
-          <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">13</span>
-          <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Client Site</span>
-        </div>
-        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase text-white">Enigma Studio</h3>
-        <p class="text-sm text-neutral-400 leading-relaxed font-medium max-w-md">Photographer website with a cinematic portfolio, price calculator and booking through a Telegram bot.</p>
-        <p class="mt-5 font-mono text-[11px] text-neutral-500 uppercase tracking-widest">Next.js · GSAP · Lenis</p>
-      </div>
-      <div class="relative z-10 flex gap-6 text-xs font-bold uppercase tracking-widest mt-12">
-        <a href="https://templates-store-alpha.vercel.app/projects/enigma-photo/" target="_blank" rel="noopener" class="text-white border-b border-white/30 hover:border-white pb-1 transition-all flex items-center gap-2 group/link">
-          Live <svg class="w-3 h-3 transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
-        <a href="https://github.com/vadymzelenko/photo-web-site" target="_blank" rel="noopener" class="text-neutral-500 hover:text-white transition-colors flex items-center gap-2">Source</a>
-      </div>
-    </article>
-  </section>
-  <section class="px-6 md:px-12 mx-auto max-w-7xl mt-32 mb-10">
-    <h2 class="gsap-fade text-4xl md:text-6xl font-black tracking-tighter uppercase text-white">Games and experiments</h2>
-    <p class="gsap-fade mt-3 text-base md:text-lg text-neutral-500 font-bold">Things built to learn and for fun.</p>
-  </section>
-  <section class="px-6 md:px-12 mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-2 gap-6">
-    <article class="gsap-card project-card group relative flex flex-col justify-between bg-neutral-900/40 hover:bg-neutral-900/80 backdrop-blur-sm rounded-3xl p-8 md:p-10 transition-all duration-500 overflow-hidden min-h-[360px]">
-      <div class="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      <div class="relative z-10">
-        <div class="flex justify-between items-center mb-8">
-          <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">14</span>
-          <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Mobile / Web</span>
-        </div>
-        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase text-white">Cube Solver</h3>
-        <p class="text-sm text-neutral-400 leading-relaxed font-medium max-w-md">Rubik&#x27;s Cube scanner and solver: camera recognition of the faces, Kociemba solver and an animated 3D solution.</p>
-        <p class="mt-5 font-mono text-[11px] text-neutral-500 uppercase tracking-widest">React · Three.js · Capacitor</p>
-      </div>
-      <div class="relative z-10 flex gap-6 text-xs font-bold uppercase tracking-widest mt-12">
-        <a href="https://rub-cub.vercel.app/" target="_blank" rel="noopener" class="text-white border-b border-white/30 hover:border-white pb-1 transition-all flex items-center gap-2 group/link">
-          Live <svg class="w-3 h-3 transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
-        <a href="https://github.com/vadymzelenko/rub-cub" target="_blank" rel="noopener" class="text-neutral-500 hover:text-white transition-colors flex items-center gap-2">Source</a>
-      </div>
-    </article>
-    <article class="gsap-card project-card group relative flex flex-col justify-between bg-neutral-900/40 hover:bg-neutral-900/80 backdrop-blur-sm rounded-3xl p-8 md:p-10 transition-all duration-500 overflow-hidden min-h-[360px]">
-      <div class="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      <div class="relative z-10">
-        <div class="flex justify-between items-center mb-8">
-          <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">15</span>
-          <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Game</span>
-        </div>
-        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase text-white">Grid Chomp</h3>
-        <p class="text-sm text-neutral-400 leading-relaxed font-medium max-w-md">Arcade maze in the spirit of Pac-Man: endless generated maze, police AI with A*, co-op over Supabase Realtime, shop and leaderboards.</p>
-        <p class="mt-5 font-mono text-[11px] text-neutral-500 uppercase tracking-widest">Next.js · Supabase · Web Audio</p>
-      </div>
-      <div class="relative z-10 flex gap-6 text-xs font-bold uppercase tracking-widest mt-12">
-        <a href="https://github.com/vadymzelenko/Pacman-React" target="_blank" rel="noopener" class="text-neutral-500 hover:text-white transition-colors flex items-center gap-2">Source</a>
-      </div>
-    </article>
-    <article class="gsap-card project-card group relative flex flex-col justify-between bg-neutral-900/40 hover:bg-neutral-900/80 backdrop-blur-sm rounded-3xl p-8 md:p-10 transition-all duration-500 overflow-hidden min-h-[360px]">
-      <div class="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      <div class="relative z-10">
-        <div class="flex justify-between items-center mb-8">
-          <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">16</span>
-          <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Games</span>
-        </div>
-        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase text-white">Browser Games</h3>
-        <p class="text-sm text-neutral-400 leading-relaxed font-medium max-w-md">A first-person 3D narrative game with an in-game operating system, and a procedural pixel-art open world.</p>
-        <p class="mt-5 font-mono text-[11px] text-neutral-500 uppercase tracking-widest">Three.js · Phaser 3</p>
-      </div>
-      <div class="relative z-10 flex gap-6 text-xs font-bold uppercase tracking-widest mt-12">
-        <a href="https://github.com/vadymzelenko/game-underhood" target="_blank" rel="noopener" class="text-neutral-500 hover:text-white transition-colors flex items-center gap-2">Source</a>
-      </div>
-    </article>
-    <article class="gsap-card project-card group relative flex flex-col justify-between bg-neutral-900/40 hover:bg-neutral-900/80 backdrop-blur-sm rounded-3xl p-8 md:p-10 transition-all duration-500 overflow-hidden min-h-[360px]">
-      <div class="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      <div class="relative z-10">
-        <div class="flex justify-between items-center mb-8">
-          <span class="text-xs font-bold text-neutral-500 uppercase tracking-widest">17</span>
-          <span class="text-[10px] font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-neutral-400 uppercase tracking-widest">Experiments</span>
-        </div>
-        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase text-white">Small Projects</h3>
-        <p class="text-sm text-neutral-400 leading-relaxed font-medium max-w-md">Speed reader, photo sudoku solver with OCR, 3D atom model and a portfolio with the Game of Life.</p>
-        <p class="mt-5 font-mono text-[11px] text-neutral-500 uppercase tracking-widest">JavaScript · Three.js</p>
-      </div>
-      <div class="relative z-10 flex gap-6 text-xs font-bold uppercase tracking-widest mt-12">
-        <a href="https://vadymzelenko.github.io/lite-pet-projects/" target="_blank" rel="noopener" class="text-white border-b border-white/30 hover:border-white pb-1 transition-all flex items-center gap-2 group/link">
-          Live <svg class="w-3 h-3 transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
-        <a href="https://github.com/vadymzelenko/lite-pet-projects" target="_blank" rel="noopener" class="text-neutral-500 hover:text-white transition-colors flex items-center gap-2">Source</a>
-      </div>
-    </article>
+
+  <section class="section wrap" style="padding-top:0">
+    <div class="head"><h2>Games and experiments</h2><p class="lead">Things built to learn and for fun.</p></div>
+    <div class="grid">
+      <article class="card w5">
+        <a class="shot" href="https://rub-cub.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/cube-solver.webp" width="1200" height="750" alt="Cube Solver: screenshot" loading="lazy" style="--pos:40% 50%"></a>
+        <h3>Cube Solver</h3>
+        <p>Rubik&#x27;s Cube scanner and solver: camera recognition of the faces, Kociemba solver and an animated 3D solution.</p>
+        <p class="stack">React · Three.js · Capacitor</p>
+        <div class="links"><a href="https://rub-cub.vercel.app/" target="_blank" rel="noopener">Open live</a><a href="https://github.com/vadymzelenko/rub-cub" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+      <article class="card w7">
+        <a class="shot" href="https://github.com/vadymzelenko/Pacman-React" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/grid-chomp.webp" width="1200" height="750" alt="Grid Chomp: screenshot" loading="lazy" style="--pos:50% 50%"></a>
+        <h3>Grid Chomp</h3>
+        <p>Arcade maze in the spirit of Pac-Man: endless generated maze, police AI with A*, co-op over Supabase Realtime, shop and leaderboards.</p>
+        <p class="stack">Next.js · Supabase · Web Audio</p>
+        <div class="links"><a href="https://github.com/vadymzelenko/Pacman-React" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+      <article class="card w7">
+        <a class="shot" href="https://github.com/vadymzelenko/game-underhood" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/browser-games.webp" width="1200" height="750" alt="Browser Games: screenshot" loading="lazy" style="--pos:50% 40%"></a>
+        <h3>Browser Games</h3>
+        <p>A first-person 3D narrative game with an in-game operating system, and a procedural pixel-art open world.</p>
+        <p class="stack">Three.js · Phaser 3</p>
+        <div class="links"><a href="https://github.com/vadymzelenko/game-underhood" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+      <article class="card w5">
+        <a class="shot" href="https://vadymzelenko.github.io/lite-pet-projects/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/small-projects.webp" width="670" height="420" alt="Small Projects: screenshot" loading="lazy" style="--pos:50% 50%"></a>
+        <h3>Small Projects</h3>
+        <p>Speed reader, photo sudoku solver with OCR, 3D atom model and a portfolio with the Game of Life.</p>
+        <p class="stack">JavaScript · Three.js</p>
+        <div class="links"><a href="https://vadymzelenko.github.io/lite-pet-projects/" target="_blank" rel="noopener">Open live</a><a href="https://github.com/vadymzelenko/lite-pet-projects" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+    </div>
   </section>
 </main>
-
-<footer class="border-t border-white/5 py-10 relative z-20 bg-neutral-950/80 backdrop-blur-md">
-  <div class="mx-auto flex flex-col md:flex-row items-center justify-between px-6 md:px-12 max-w-7xl text-xs font-bold text-neutral-500 uppercase tracking-widest gap-4">
-    <p>VADYM ZELENKO © 2026</p>
-    <div class="flex gap-6"><a href="https://github.com/vadymzelenko" target="_blank" class="hover:text-white transition-colors">GITHUB</a></div>
+<footer class="foot">
+  <div class="wrap">
+    <span>Vadym Zelenko © <span class="year">2026</span></span>
+    <a href="https://github.com/vadymzelenko" target="_blank" rel="noopener">GitHub</a>
   </div>
 </footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-<script>
-  gsap.registerPlugin(ScrollTrigger);
-
-  // Анимация заголовков
-  gsap.utils.toArray('.gsap-fade').forEach(el => {
-    gsap.fromTo(el,
-            { opacity: 0, y: 30 },
-            { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%" } }
-    )
-  });
-
-  // Stagger анимация для карточек проектов
-  gsap.utils.toArray('.gsap-card').forEach((card, i) => {
-    gsap.fromTo(card,
-            { opacity: 0, y: 50 },
-            { opacity: 1, y: 0, duration: 0.8, delay: (i % 2) * 0.1, ease: "power3.out", scrollTrigger: { trigger: card, start: "top 90%" } }
-    );
-  });
-
-  // Меню
-  const hamburger = document.getElementById('hamburger'), mobileNav = document.getElementById('mobileNav');
-  let isNavOpen = false;
-  hamburger.addEventListener('click', () => {
-    isNavOpen = !isNavOpen;
-    hamburger.innerText = isNavOpen ? 'CLOSE' : 'MENU';
-    mobileNav.style.opacity = isNavOpen ? '1' : '0';
-    mobileNav.style.pointerEvents = isNavOpen ? 'auto' : 'none';
-    document.body.style.overflow = isNavOpen ? 'hidden' : '';
-  });
-  document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => { if(isNavOpen) hamburger.click(); }));
-</script>
 </body>
 </html>

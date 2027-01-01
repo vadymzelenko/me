@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
@@ -41,7 +41,7 @@
         "Vadim Zelenko"
       ],
       "jobTitle": "Full-stack Developer",
-      "url": "https://.site",
+      "url": "https://vzbb.site/",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Gdańsk",
@@ -49,240 +49,120 @@
       },
       "sameAs": [
         "https://github.com/vadymzelenko",
-        "https://t.me/si"
+        "https://t.me/vzbbme"
       ],
       "knowsAbout": ["Web Development", "Python", "React", "Next.js", "Full-stack", "Cyberdecks", "Hardware"]
     }
   </script>
 
-  <!-- Шрифты и Tailwind -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-sans/style.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-mono/style.css">
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Конфиг Tailwind -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Geist', 'sans-serif'], mono: ['Geist Mono', 'monospace'] },
-          colors: { neutral: { 400: '#888888', 500: '#666666', 800: '#222222', 900: '#111111', 950: '#050505' } }
-        }
-      }
-    }
-  </script>
-
-  <!-- Стили страницы -->
-  <style>
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #050505; }
-    ::-webkit-scrollbar-thumb { background: #333333; border-radius: 10px; }
-
-    .noise-bg {
-      position: fixed; inset: 0; z-index: 10; pointer-events: none; opacity: 0.04;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    }
-
-    .grid-pattern {
-      position: fixed; inset: 0; z-index: 1; pointer-events: none;
-      background-size: 50px 50px;
-      background-image:
-              linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      /* Удали mask-image для projects.html, если хочешь чтобы сетка была на весь экран,
-         или оставь затухание для index.html */
-      mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
-    }
-
-    .clip-text { overflow: hidden; display: inline-block; }
-    .clip-text > span { display: inline-block; transform: translateY(100%); }
-
-    .loader-bar { width: 60px; height: 2px; background: rgba(255,255,255,0.1); position: relative; overflow: hidden; }
-    .loader-bar::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: white; animation: loading 1.5s infinite ease-in-out; }
-    @keyframes loading { 100% { left: 100%; } }
-  </style>
+  <link rel="icon" href="img/favicon.ico" />
+  <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/site.css" />
+  <!-- Тема праздника ставится до отрисовки, чтобы цвета не мигали -->
+  <script src="assets/holidays.js"></script>
+  <script src="assets/site.js" defer></script>
 </head>
 
-<body class="bg-neutral-950 text-neutral-50 antialiased overflow-x-hidden font-sans" id="top">
-<div class="grid-pattern"></div>
-<div class="noise-bg"></div>
-
-<!-- Навигация -->
-<header class="fixed top-0 z-40 w-full bg-neutral-950/80 backdrop-blur-xl border-b border-white/10">
-  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 md:px-12">
-    <a href="index.html" class="text-2xl font-black tracking-tighter">VZ.</a>
-    <nav class="hidden md:block">
-      <ul class="flex gap-8 text-sm font-bold text-neutral-400 uppercase tracking-widest">
-        <li><a href="projects.html" class="hover:text-white transition-colors">Projects</a></li>
-        <li><a href="index.html#skills" class="hover:text-white transition-colors">Skills</a></li>
-        <li><a href="index.html#contact" class="hover:text-white transition-colors">Contact</a></li>
-      </ul>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Vadym Zelenko, home">VZ.</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="projects.html">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <button id="hamburger" class="md:hidden text-sm font-bold text-neutral-400 uppercase tracking-widest focus:outline-none hover:text-white transition-colors">Menu</button>
+    <button class="fx-toggle" type="button" aria-label="Holiday effects" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16v5M16.500 18.500h5"/></svg></button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 </header>
-
-<div id="mobileNav" class="fixed inset-0 z-30 bg-neutral-950 flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500">
-  <ul class="flex flex-col gap-10 text-5xl font-black text-center tracking-tight uppercase">
-    <li><a href="projects.html" class="mobile-link text-neutral-400 hover:text-white">Projects</a></li>
-    <li><a href="#skills" class="mobile-link text-neutral-400 hover:text-white">Skills</a></li>
-    <li><a href="#contact" class="mobile-link text-neutral-400 hover:text-white">Contact</a></li>
-  </ul>
-</div>
-
-<main class="relative z-20">
-  <!-- Hero Секция -->
-  <section class="min-h-screen flex flex-col justify-center px-6 md:px-12 mx-auto max-w-7xl pt-20 relative">
-    <h1 class="text-[14vw] md:text-[10vw] font-black leading-[0.85] tracking-tighter text-white mb-8 uppercase">
-      <span class="clip-text"><span class="gsap-hero-text">Vadym</span></span><br />
-      <span class="clip-text"><span class="gsap-hero-text text-neutral-500">Zelenko.</span></span>
-    </h1>
-    <p class="gsap-hero-fade max-w-2xl text-xl md:text-3xl text-neutral-300 leading-relaxed font-bold">
-      Full-stack developer building fast, clean web experiences from backend APIs to frontend UIs.
-    </p>
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="season-note"></span>
+      <h1>Vadym<br><span>Zelenko</span></h1>
+      <p class="lead">Full-stack developer building fast, clean web experiences from backend APIs to frontend UIs.</p>
+      <div class="row"><a class="btn" href="#work">See my work</a><a class="btn ghost" href="#contact">Contact me</a></div>
+    </div>
+    <button class="prop" type="button"></button>
   </section>
 
-  <!-- Избранный проект -->
-  <section class="px-6 md:px-12 mx-auto max-w-7xl py-32 border-t border-white/10">
-    <div class="mb-24 flex flex-col md:flex-row md:items-end justify-between gap-6">
-      <h2 class="gsap-fade text-5xl md:text-7xl font-black tracking-tighter uppercase">In process</h2>
-    </div>
-
-    <!-- Новая аккуратная структура проекта (Overlapping Card) -->
-    <article class="gsap-project relative flex flex-col md:block items-center mb-16 group w-full" data-url="https://vadymzelenko.github.io/linux-learn/app/">
-
-      <!-- Iframe Контейнер (Широкий) -->
-      <div class="gsap-iframe-container w-full md:w-[85%] aspect-[4/3] md:aspect-[21/9] relative rounded-[2rem] overflow-hidden bg-neutral-900 border border-white/10 group-hover:border-white/30 transition-colors duration-500 project-preview-container shadow-2xl z-10">
-        <div class="card-preview__loader absolute inset-0 flex flex-col gap-4 items-center justify-center z-20">
-          <div class="loader-bar"></div>
-          <span class="text-xs text-neutral-500 font-bold tracking-widest uppercase">Loading site</span>
-        </div>
-        <!-- Маска для параллакса внутри -->
-        <div class="absolute inset-[-5%] w-[110%] h-[110%]">
-          <iframe class="card-preview__iframe absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700 pointer-events-none group-hover:pointer-events-auto" data-src="https://vadymzelenko.github.io/linux-learn/app/" sandbox="allow-scripts allow-same-origin"></iframe>
-        </div>
-      </div>
-
-      <!-- Текстовая карточка (Наезжает сверху) -->
-      <div class="gsap-parallax-card mt-6 md:mt-0 md:absolute bottom-[-10%] right-0 w-full md:w-[480px] flex flex-col bg-neutral-900/70 backdrop-blur-2xl border border-white/10 p-8 md:p-10 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-20 group-hover:bg-neutral-900/90 transition-colors duration-500">
-        <div class="mb-4 flex gap-3 text-xs font-bold text-neutral-500 uppercase tracking-widest">
-          <span>Featured</span><span>—</span><span>Mobile App</span>
-        </div>
-        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase">Linux Terminal Trainer</h3>
-        <p class="text-base text-neutral-400 leading-relaxed mb-8 font-semibold">
-          Android app that teaches the Linux command line in a simulated system: a bash parser, about 120 commands including Docker and git, 4 courses and story missions. Try the web version right here.
-        </p>
-        <div class="flex gap-6 text-sm font-bold uppercase tracking-widest">
-          <a href="https://vadymzelenko.github.io/linux-learn/app/" target="_blank" class="text-white border-b-2 border-white pb-1 hover:text-neutral-400 hover:border-neutral-400 transition-colors">Open App ↗</a>
-          <a href="https://github.com/vadymzelenko/linux-learn" target="_blank" class="text-neutral-500 hover:text-white transition-colors">Source</a>
-        </div>
+  <section class="section wrap" id="work">
+    <div class="head"><h2>In progress</h2></div>
+    <article class="feature">
+      <div class="shot"><img src="assets/projects/linux-trainer.webp" width="1600" height="900" alt="Linux Terminal Trainer: screenshot" loading="lazy" style="--pos:0 0"></div>
+      <div>
+        <h3>Linux Terminal Trainer</h3>
+        <p>Android app that teaches the Linux command line in a simulated system: a bash parser, about 120 commands including Docker and git, 4 courses and story missions. Try the web version right here.</p>
+        <button class="btn run" type="button" data-demo="https://vadymzelenko.github.io/linux-learn/app/" data-title="Linux Terminal Trainer, live demo">Run it here</button>
+        <div class="links"><a href="https://vadymzelenko.github.io/linux-learn/app/" target="_blank" rel="noopener">Open app</a><a href="https://github.com/vadymzelenko/linux-learn" target="_blank" rel="noopener">Source code</a></div>
       </div>
     </article>
+  </section>
 
-    <div class="gsap-fade flex justify-center mt-32">
-      <a href="projects.html" class="px-10 py-5 bg-white text-black rounded-full font-black uppercase tracking-widest text-sm hover:scale-105 transition-transform duration-300">
-        View All Projects
-      </a>
+  <section class="section wrap" style="padding-top:0">
+    <div class="head"><h2>Selected projects</h2></div>
+    <div class="grid">
+      <article class="card w7">
+        <a class="shot" href="https://vadymzelenko.github.io/chess-engine/game_site/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/chess-engine.webp" width="1180" height="737" alt="Chess Engine: screenshot" loading="lazy" style="--pos:0 0"></a>
+        <h3>Chess Engine</h3>
+        <p>Two engines end to end: alpha-beta search with a Texel-tuned evaluation trained on 3M Lichess positions, and an AlphaZero-style network with batched Monte Carlo tree search, playable on Lichess.</p>
+        <p class="stack">Python · PyTorch · NumPy</p>
+        <div class="links"><a href="https://vadymzelenko.github.io/chess-engine/game_site/" target="_blank" rel="noopener">Open live</a><a href="https://github.com/vadymzelenko/chess-engine" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+      <article class="card w5">
+        <a class="shot" href="https://templates-store-alpha.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/template-store.webp" width="1200" height="675" alt="Template Store: screenshot" loading="lazy" style="--pos:0 0"></a>
+        <h3>Template Store</h3>
+        <p>Storefront of website templates for small businesses: smart search across 300 niches, filters, live demos with online booking, and an order wizard that sends a ready brief to Telegram.</p>
+        <p class="stack">Next.js · Tailwind · Framer Motion</p>
+        <div class="links"><a href="https://templates-store-alpha.vercel.app/" target="_blank" rel="noopener">Open live</a><a href="https://github.com/vadymzelenko/templates_store" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+      <article class="card w4">
+        <a class="shot" href="https://rub-cub.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/cube-solver.webp" width="1200" height="750" alt="Cube Solver: screenshot" loading="lazy" style="--pos:40% 50%"></a>
+        <h3>Cube Solver</h3>
+        <p>Rubik&#x27;s Cube scanner and solver: camera recognition of the faces, Kociemba solver and an animated 3D solution.</p>
+        <p class="stack">React · Three.js · Capacitor</p>
+        <div class="links"><a href="https://rub-cub.vercel.app/" target="_blank" rel="noopener">Open live</a><a href="https://github.com/vadymzelenko/rub-cub" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+      <article class="card w4">
+        <a class="shot" href="https://github.com/vadymzelenko/Pacman-React" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/grid-chomp.webp" width="1200" height="750" alt="Grid Chomp: screenshot" loading="lazy" style="--pos:50% 50%"></a>
+        <h3>Grid Chomp</h3>
+        <p>Arcade maze in the spirit of Pac-Man: endless generated maze, police AI with A*, co-op over Supabase Realtime, shop and leaderboards.</p>
+        <p class="stack">Next.js · Supabase · Web Audio</p>
+        <div class="links"><a href="https://github.com/vadymzelenko/Pacman-React" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+      <article class="card w4 solo">
+        <a class="shot" href="https://templates-store-alpha.vercel.app/projects/organizm/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/organizm.webp" width="1200" height="750" alt="ORGANIZM Fitness Club: screenshot" loading="lazy" style="--pos:0 40%"></a>
+        <h3>ORGANIZM Fitness Club</h3>
+        <p>Multi-page website for a sports club: schedule, coaches, memberships and gallery, with scroll animations.</p>
+        <p class="stack">HTML · Tailwind · GSAP</p>
+        <div class="links"><a href="https://templates-store-alpha.vercel.app/projects/organizm/index.html" target="_blank" rel="noopener">Open live</a><a href="https://github.com/vadymzelenko/organizm-23-serpnia-dev" target="_blank" rel="noopener">Source code</a></div>
+      </article>
+    </div>
+    <div class="row" style="margin-top:clamp(40px,5vw,64px)"><a class="btn" href="projects.html">View all 17 projects</a></div>
+  </section>
+
+  <section class="section skills" id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div><h3>Frontend</h3><ul><li>JavaScript (ES6+)</li><li>React &amp; Next.js</li><li>Tailwind CSS</li></ul></div>
+      <div><h3>Backend</h3><ul><li>Node.js &amp; Express</li><li>Python &amp; FastAPI</li><li>MongoDB &amp; Redis</li></ul></div>
     </div>
   </section>
 
-  <!-- Навыки -->
-  <section id="skills" class="px-6 md:px-12 mx-auto max-w-7xl py-32 border-t border-white/10">
-    <div class="grid md:grid-cols-12 gap-12">
-      <div class="md:col-span-5"><h2 class="gsap-fade text-6xl md:text-8xl font-black tracking-tighter uppercase mb-6">Skills</h2></div>
-      <div class="md:col-span-7 grid sm:grid-cols-2 gap-12 md:gap-16 md:pt-6">
-        <div class="gsap-fade flex flex-col gap-6 border-t-2 border-white/20 pt-6">
-          <h3 class="font-bold text-sm text-neutral-500 uppercase tracking-widest">Frontend</h3>
-          <ul class="text-3xl font-bold space-y-4 text-white">
-            <li>JavaScript (ES6+)</li><li>React & Next.js</li><li>Tailwind CSS</li>
-          </ul>
-        </div>
-        <div class="gsap-fade flex flex-col gap-6 border-t-2 border-white/20 pt-6">
-          <h3 class="font-bold text-sm text-neutral-500 uppercase tracking-widest">Backend</h3>
-          <ul class="text-3xl font-bold space-y-4 text-white">
-            <li>Node.js & Express</li><li>Python & FastAPI</li><li>MongoDB & Redis</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Контакты -->
-  <section id="contact" class="px-6 md:px-12 mx-auto max-w-7xl py-40 border-t border-white/10 text-center">
-    <h2 class="gsap-fade text-[12vw] md:text-[9vw] font-black leading-[0.9] tracking-tighter text-white mb-12 uppercase">Let's Talk.</h2>
-    <div class="gsap-fade flex flex-col sm:flex-row gap-6 justify-center max-w-2xl mx-auto">
-      <a href="mailto:zelenko009@gmail.com" class="w-full sm:w-auto px-12 py-5 bg-white text-black rounded-full text-sm uppercase tracking-widest font-black hover:scale-105 transition-transform flex justify-center gap-3">Email Me</a>
-      <a href="https://t.me/vzbbme" target="_blank" class="w-full sm:w-auto px-12 py-5 bg-transparent border-2 border-white/20 text-white rounded-full text-sm uppercase tracking-widest font-black hover:bg-white hover:text-black transition-all flex justify-center gap-3">Telegram</a>
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <h2>Let’s talk</h2>
+      <div class="row"><a class="btn" href="mailto:zelenko009@gmail.com">Email me</a><a class="btn ghost" href="https://t.me/vzbbme" target="_blank" rel="noopener">Telegram</a></div>
     </div>
   </section>
 </main>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-<script>
-  gsap.registerPlugin(ScrollTrigger);
-
-  // GSAP Анимации
-  const tl = gsap.timeline();
-  tl.to(".gsap-hero-text", { y: "0%", duration: 1.2, stagger: 0.15, ease: "power4.out", delay: 0.2 });
-  tl.fromTo(".gsap-hero-fade", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, stagger: 0.2, ease: "power3.out" }, "-=0.8");
-
-  gsap.utils.toArray('.gsap-fade').forEach(el => {
-    gsap.fromTo(el, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%" } });
-  });
-
-  // Параллакс эффект для карточки поверх проекта
-  gsap.utils.toArray('.gsap-project').forEach(project => {
-    const card = project.querySelector('.gsap-parallax-card');
-    if(card) {
-      gsap.fromTo(card,
-              { y: 50 },
-              { y: -30, ease: "none", scrollTrigger: { trigger: project, start: "top bottom", end: "bottom top", scrub: 1 } }
-      );
-    }
-  });
-
-  // Мобильное меню
-  const hamburger = document.getElementById('hamburger'), mobileNav = document.getElementById('mobileNav');
-  let isNavOpen = false;
-  function toggleNav() {
-    isNavOpen = !isNavOpen; hamburger.innerText = isNavOpen ? 'CLOSE' : 'MENU';
-    mobileNav.style.opacity = isNavOpen ? '1' : '0'; mobileNav.style.pointerEvents = isNavOpen ? 'auto' : 'none';
-    document.body.style.overflow = isNavOpen ? 'hidden' : '';
-  }
-  hamburger.addEventListener('click', toggleNav);
-  document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => { if(isNavOpen) toggleNav(); }));
-
-  // Предзагрузка Iframe
-  document.addEventListener("DOMContentLoaded", () => {
-    const iframes = document.querySelectorAll('.card-preview__iframe');
-    const observer = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const iframe = entry.target;
-          const src = iframe.getAttribute('data-src');
-          if (src) {
-            iframe.src = src;
-            iframe.removeAttribute('data-src');
-            iframe.onload = () => {
-              iframe.classList.remove('opacity-0');
-              iframe.classList.add('opacity-100');
-              const container = iframe.closest('.project-preview-container');
-              const loader = container.querySelector('.card-preview__loader');
-              if (loader) {
-                loader.style.transition = 'opacity 0.3s ease';
-                loader.style.opacity = '0';
-                setTimeout(() => loader.style.display = 'none', 300);
-              }
-            };
-          }
-          observer.unobserve(iframe);
-        }
-      });
-    }, { rootMargin: "300px" });
-    iframes.forEach(iframe => observer.observe(iframe));
-  });
-</script>
+<footer class="foot">
+  <div class="wrap">
+    <span>Vadym Zelenko © <span class="year">2026</span></span>
+    <a href="https://github.com/vadymzelenko" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
 </body>
 </html>
