@@ -10,6 +10,7 @@ Live: https://about-me-pi-five.vercel.app
 |---|---|
 | `index.html` | Main page: introduction, work in progress, skills, contact |
 | `projects.html` | Selected projects with links to live versions and source code |
+| `chess-open.html` | Project page: Chess Open, a chess opening trainer |
 | `resume-download/` | Printable résumé page |
 
 ## Stack
